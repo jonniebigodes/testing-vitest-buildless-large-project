@@ -1,69 +1,62 @@
-import { describe, test, expect, vi } from "vitest";
-import { page } from "vitest/browser";
-import { render } from "../../test-setup";
-import Button from "./Button";
-import { configure, takeSnapshot } from "@chromatic-com/vitest";
+import { takeSnapshot } from "@chromatic-com/vitest";
+import { describe, expect, test, vi } from "vitest";
+import { renderScenario } from "../../test-setup";
+import Button, { type ButtonProps } from "./Button";
 
-// Adding a random delay to help surface potential timing-related issues in Chromatic's visual testing
-configure({
-  /* delay: 1000 + Math.floor(Math.random() * 14001), */
-  //title: "PolarizedButton",
-});
+const blue = "#3b82f6";
+const sizes = [
+  { size: "small", label: "Small", height: "24px" },
+  { size: "medium", label: "Medium", height: "32px" },
+  { size: "large", label: "Large", height: "40px" },
+] satisfies { size: ButtonProps["size"]; label: string; height: string }[];
 
-describe("Button", async () => {
-  test("renders the provided label", async () => {
-    const screen = await render(<Button label="Click me" />);
-    await expect
-      .element(screen.getByRole("button", { name: "Click me" }))
-      .toBeVisible();
-    await takeSnapshot("Button - Default props");
-  });
-
-  test("applies the requested background color", async () => {
-    const screen = await render(
-      <Button label="Red" backgroundColor="rgb(239, 68, 68)" />,
+describe("Button", () => {
+  test.for([
+    { ...sizes[1], name: "Default", label: "Click me", color: blue },
+    { name: "CustomBackgroundColor", ...sizes[1], label: "Red Button", color: "#ef4444" },
+    { name: "GreenButton", ...sizes[1], label: "Green Button", color: "#10b981" },
+    ...sizes.map(({ label, ...variant }) => ({
+      name: label,
+      label: `${label} Button`,
+      color: blue,
+      ...variant,
+    })),
+  ])("$name", async ({ name, label, color, size, height }) => {
+    const screen = await renderScenario(
+      <Button label={label} backgroundColor={color} size={size} />,
+      "centered",
     );
-    await expect
-      .element(screen.getByRole("button"))
-      .toHaveStyle({ backgroundColor: "rgb(239, 68, 68)" });
-    await takeSnapshot("Button - Red background");
+    await expect.element(screen.getByRole("button", { name: label }))
+      .toHaveStyle({ backgroundColor: color, height });
+    await takeSnapshot(`Button - ${name}`);
   });
 
-  test("invokes onClick when pressed", async () => {
+  test("AllSizes", async () => {
+    const screen = await renderScenario(
+      <div css={{ display: "flex", gap: "16px", alignItems: "center" }}>
+        {sizes.map(({ size, label }) => (
+          <Button key={size} label={label} size={size} backgroundColor={blue} />
+        ))}
+      </div>,
+      "centered",
+    );
+    for (const { label, height } of sizes) {
+      await expect.element(screen.getByRole("button", { name: label }))
+        .toHaveStyle({ height });
+    }
+    await takeSnapshot("Button - AllSizes");
+  });
+
+  test("WithClickHandler", async () => {
     const onClick = vi.fn();
-    const screen = await render(<Button label="Press" onClick={onClick} />);
-    await screen.getByRole("button").click();
+    const screen = await renderScenario(
+      <Button label="Click to Alert" backgroundColor="#8b5cf6" size="medium" onClick={onClick} />,
+      "centered",
+    );
+    const button = screen.getByRole("button", { name: "Click to Alert" });
+    await expect.element(button).toBeVisible();
+    await takeSnapshot("Button - WithClickHandler");
+    await button.click();
     expect(onClick).toHaveBeenCalledTimes(1);
-    await takeSnapshot("Button - Click interaction");
   });
-
-  test("honors the large size variant height", async () => {
-    const screen = await render(<Button label="Large" size="large" />);
-    await expect
-      .element(screen.getByRole("button"))
-      .toHaveStyle({ height: "40px" });
-    await takeSnapshot("Button - Large size");
-  });
-
-  test("honors the small size variant height", async () => {
-    const screen = await render(
-      <Button label="Smallish button" size="small" />,
-    );
-    await expect
-      .element(screen.getByRole("button"))
-      .toHaveStyle({ height: "24px" });
-    await takeSnapshot("Button - Small size");
-  });
-  /*   test("Unstable - Random test", async () => {
-    const screen = await render(
-      <Button
-        label={`Button with random label ${Math.random()}`}
-        size="large"
-      />,
-    );
-    await expect
-      .element(screen.getByRole("button"))
-      .toHaveStyle({ height: "40px" });
-    await takeSnapshot("Button - Unstable test with random label");
-  });*/
 });
