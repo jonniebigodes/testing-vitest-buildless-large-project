@@ -3,9 +3,12 @@ name: "Chromatic"
 on: push
 
 jobs:
-  chromatic:
-    name: Run Chromatic
+  tests:
+    name: Run Vitest & Chromatic
     runs-on: ubuntu-latest
+    container:
+      # ⚠️ Keep the image tag in sync with the installed Playwright version (currently 1.64.0)
+      image: mcr.microsoft.com/playwright:v1.64.0-noble
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -15,10 +18,19 @@ jobs:
         with:
           node-version: 24.20.0
       - name: Install dependencies
-        # ⚠️ See your package manager's documentation for the correct command to install dependencies in a CI environment.
         run: npm install
+      - name: Run Vitest tests
+        # Runs the "chromatic" Vitest project, which captures archives into .vitest/chromatic
+        run: npm run chromatic:tests
+        env:
+          HOME: /root
       - name: Run Chromatic
         uses: chromaui/action@latest
+        # Upload archives even when some tests fail, so visual changes can still be reviewed
+        if: ${{ !cancelled() }}
         with:
           # ⚠️ Make sure to configure a `CHROMATIC_PROJECT_TOKEN` repository secret
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          vitest: true
+          # Uses preview-stats.json from the Vitest plugin (turboSnap: true) to only snapshot changed tests
+          # onlyChanged: true
