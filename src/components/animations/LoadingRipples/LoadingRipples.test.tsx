@@ -26,4 +26,41 @@ describe("LoadingRipples", () => {
     });
     await takeSnapshot("LoadingRipples - WarmTone props");
   });
+
+  /*
+  test("Unstable - renders with random ringCount, cycleMs, and color", async () => {
+    const screen = await renderScenario(
+      <LoadingRipples
+        ringCount={Math.floor(Math.random() * 6) + 2}
+        cycleMs={Math.floor(Math.random() * 5000) + 800}
+        color={`#${Math.floor(Math.random() * 0xffffff)
+          .toString(16)
+          .padStart(6, "0")}`}
+      />,
+    );
+    expect(screen.container.firstChild).toBeTruthy();
+    await takeSnapshot("LoadingRipples - Unstable rest with random options");
+  });
+  test("Unstable - Parameterized test with delay", async () => {
+    const screen = await renderScenario(
+      <LoadingRipples
+        ringCount={Math.floor(Math.random() * 6) + 2}
+        cycleMs={Math.floor(Math.random() * 5000) + 800}
+        color={`#${Math.floor(Math.random() * 0xffffff)
+          .toString(16)
+          .padStart(6, "0")}`}
+      />,
+    );
+    await takeSnapshot(
+      "LoadingRipples - Test with parameterized delay and random options - Initial Render",
+    );
+    expect(screen.container.firstChild).toBeTruthy();
+    configure({
+      delay: 1000 + Math.floor(Math.random() * 14001),
+    });
+    await takeSnapshot(
+      "LoadingRipples - Test with parameterized delay and random options - After delay",
+    );
+  });
+  */
 });
