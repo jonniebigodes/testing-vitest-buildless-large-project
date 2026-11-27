@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import Footer from "./Footer";
+import { footerScenarios } from "./Footer.scenarios";
 
 const meta = {
   title: "Components/Footer",
@@ -263,3 +264,52 @@ export const InvertedWithLinks: Story = {
     </div>
   ),
 };
+
+const narrow: Story["render"] = (args) => (
+  <div css={{ width: 360, maxWidth: "100%" }}>
+    <Footer {...args} />
+  </div>
+);
+
+export const AgencyStandard: Story = { args: footerScenarios.AgencyStandard.args };
+export const AgencyInverted: Story = { args: footerScenarios.AgencyInverted.args };
+export const AgencySlate: Story = { args: footerScenarios.AgencySlate.args };
+export const AgencyBlue: Story = { args: footerScenarios.AgencyBlue.args };
+export const AgencyNarrow: Story = { args: footerScenarios.AgencyNarrow.args, render: narrow };
+export const AgencyGreen: Story = { args: footerScenarios.AgencyGreen.args };
+export const LibraryStandard: Story = { args: footerScenarios.LibraryStandard.args };
+export const LibraryInverted: Story = { args: footerScenarios.LibraryInverted.args };
+export const LibrarySlate: Story = { args: footerScenarios.LibrarySlate.args };
+export const LibraryBlue: Story = { args: footerScenarios.LibraryBlue.args };
+export const LibraryNarrow: Story = { args: footerScenarios.LibraryNarrow.args, render: narrow };
+export const LibraryGreen: Story = { args: footerScenarios.LibraryGreen.args };
+export const BusinessStandard: Story = { args: footerScenarios.BusinessStandard.args };
+export const BusinessInverted: Story = { args: footerScenarios.BusinessInverted.args };
+export const BusinessSlate: Story = { args: footerScenarios.BusinessSlate.args };
+export const BusinessBlue: Story = { args: footerScenarios.BusinessBlue.args };
+export const BusinessNarrow: Story = { args: footerScenarios.BusinessNarrow.args, render: narrow };
+export const BusinessGreen: Story = { args: footerScenarios.BusinessGreen.args };
+export const EditorialStandard: Story = { args: footerScenarios.EditorialStandard.args };
+export const EditorialInverted: Story = { args: footerScenarios.EditorialInverted.args };
+export const EditorialSlate: Story = { args: footerScenarios.EditorialSlate.args };
+export const EditorialBlue: Story = { args: footerScenarios.EditorialBlue.args };
+export const EditorialNarrow: Story = { args: footerScenarios.EditorialNarrow.args, render: narrow };
+export const EditorialGreen: Story = { args: footerScenarios.EditorialGreen.args };
+export const ResearchStandard: Story = { args: footerScenarios.ResearchStandard.args };
+export const ResearchInverted: Story = { args: footerScenarios.ResearchInverted.args };
+export const ResearchSlate: Story = { args: footerScenarios.ResearchSlate.args };
+export const ResearchBlue: Story = { args: footerScenarios.ResearchBlue.args };
+export const ResearchNarrow: Story = { args: footerScenarios.ResearchNarrow.args, render: narrow };
+export const ResearchGreen: Story = { args: footerScenarios.ResearchGreen.args };
+export const StudioStandard: Story = { args: footerScenarios.StudioStandard.args };
+export const StudioInverted: Story = { args: footerScenarios.StudioInverted.args };
+export const StudioSlate: Story = { args: footerScenarios.StudioSlate.args };
+export const StudioBlue: Story = { args: footerScenarios.StudioBlue.args };
+export const StudioNarrow: Story = { args: footerScenarios.StudioNarrow.args, render: narrow };
+export const StudioGreen: Story = { args: footerScenarios.StudioGreen.args };
+export const MarketplaceStandard: Story = { args: footerScenarios.MarketplaceStandard.args };
+export const MarketplaceInverted: Story = { args: footerScenarios.MarketplaceInverted.args };
+export const MarketplaceSlate: Story = { args: footerScenarios.MarketplaceSlate.args };
+export const MarketplaceBlue: Story = { args: footerScenarios.MarketplaceBlue.args };
+export const MarketplaceNarrow: Story = { args: footerScenarios.MarketplaceNarrow.args, render: narrow };
+export const MarketplaceGreen: Story = { args: footerScenarios.MarketplaceGreen.args };

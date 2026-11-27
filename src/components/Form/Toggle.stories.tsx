@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import Toggle from "./Toggle";
-import { scenarios } from "./scenarios";
+import { scenarios } from "./Toggle.scenarios";
 
 const meta = {
   title: "Components/Toggle",

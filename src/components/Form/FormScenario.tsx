@@ -1,6 +1,7 @@
 import { useTheme } from '@emotion/react';
 import { useState, type ReactNode } from 'react';
 import Form from './Form';
+import OTPInput, { type OTPInputProps } from './OTPInput';
 import PinInput, { type PinInputProps } from './PinInput';
 import Radio, { type RadioProps } from './Radio';
 import Select, { type SelectProps } from './Select';
@@ -14,7 +15,11 @@ interface FormScenarioProps {
   formName?: string;
 }
 
-function FormScenario({ children, inverted, formName }: FormScenarioProps) {
+export function FormScenario({
+  children,
+  inverted,
+  formName,
+}: FormScenarioProps) {
   const theme = useTheme();
   const [submittedValue, setSubmittedValue] = useState<string>();
 
@@ -137,6 +142,39 @@ export function SelectExample({
       />
       {mode === 'controlled' && (
         <output>Selected: {selected || '(none)'}</output>
+      )}
+    </FormScenario>
+  );
+}
+
+export function OTPInputExample({
+  mode,
+  ...props
+}: OTPInputProps & { mode?: PinInputScenarioMode }) {
+  const [value, setValue] = useState(props.value ?? []);
+  const [completeCode, setCompleteCode] = useState<string>();
+  return (
+    <FormScenario
+      inverted={props.inverted}
+      formName={mode === 'form' ? (props.name ?? 'otp') : undefined}
+    >
+      <OTPInput
+        {...props}
+        value={mode === 'controlled' ? value : props.value}
+        onValueChange={(next) => {
+          if (mode === 'controlled') setValue(next);
+          props.onValueChange?.(next);
+        }}
+        onComplete={(code) => {
+          if (mode === 'completion') setCompleteCode(code);
+          props.onComplete?.(code);
+        }}
+      />
+      {mode === 'controlled' && (
+        <output>Code: {value.join('') || '(empty)'}</output>
+      )}
+      {mode === 'completion' && completeCode && (
+        <output>Code entered: {completeCode}</output>
       )}
     </FormScenario>
   );

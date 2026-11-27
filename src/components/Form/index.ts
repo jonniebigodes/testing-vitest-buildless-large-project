@@ -18,3 +18,9 @@ export type { PinInputProps } from './PinInput';
 
 export { default as Select } from './Select';
 export type { SelectOption, SelectOptionGroup, SelectProps } from './Select';
+
+export { default as OTPInput } from './OTPInput';
+export type { OTPInputProps } from './OTPInput';
+
+export { default as Toggle } from './Toggle';
+export type { ToggleProps } from './Toggle';

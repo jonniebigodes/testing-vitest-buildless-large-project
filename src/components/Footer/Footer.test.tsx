@@ -1,7 +1,9 @@
 import { takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test, vi } from "vitest";
 import { renderScenario } from "../../test-setup";
+import { theme } from "../../tokens/theme";
 import Footer, { type FooterProps } from "./Footer";
+import { footerScenarios } from "./Footer.scenarios";
 
 type FooterScenario = FooterProps & {
   label: string;
@@ -96,4 +98,37 @@ describe("Footer", () => {
       expect(onLinkClick).toHaveBeenCalledExactlyOnceWith("Documentation");
     }
   });
+});
+
+const variants = Object.entries(footerScenarios)
+  .map(([name, scenario]) => ({ name, ...scenario }));
+
+test.for(variants)("$name", async ({ name, args, narrow }) => {
+  const onLinkClick = vi.fn();
+  const example = <Footer {...args} onLinkClick={onLinkClick} />;
+  const screen = await renderScenario(
+    narrow ? <div css={{ width: 360, maxWidth: "100%" }}>{example}</div> : example,
+    "fullscreen",
+  );
+  const footer = screen.getByRole("contentinfo");
+  await expect.element(footer.getByText(args.label, { exact: true })).toBeVisible();
+  await expect.element(footer).toHaveStyle({
+    backgroundColor: args.inverted ? theme.color.white : args.color ?? theme.color.yellow400,
+    width: narrow ? "360px" : getComputedStyle(screen.container).width,
+  });
+  const navigation = footer.getByRole("navigation", { name: "Footer navigation" });
+  if (args.children.length) {
+    expect(navigation.getByRole("button").elements()).toHaveLength(args.children.length);
+    for (const link of args.children) {
+      await expect.element(navigation.getByRole("button", { name: link, exact: true })).toBeVisible();
+    }
+  } else {
+    await expect.element(navigation).not.toBeInTheDocument();
+  }
+  await takeSnapshot(`Footer - ${name}`);
+
+  if (args.children.length) {
+    await navigation.getByRole("button", { name: args.children[0], exact: true }).click();
+    expect(onLinkClick).toHaveBeenCalledExactlyOnceWith(args.children[0]);
+  }
 });

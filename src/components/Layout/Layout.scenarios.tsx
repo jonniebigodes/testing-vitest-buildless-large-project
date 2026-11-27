@@ -1,0 +1,86 @@
+import type { LayoutProps } from "./Layout";
+
+const contexts = {
+  Dashboard: ["Studio","/dashboard","Overview","Team activity","Review updates from this week.","Workspace navigation","Workspace main","Workspace"],
+  Shop: ["Field Supply","/shop","Collections","New arrivals","Explore the current collection.","Catalog navigation","Catalog","Field Supply"],
+  Docs: ["Relay Docs","/docs","API reference","Getting started","Set up your first workspace.","Documentation navigation","Documentation","Relay"],
+  News: ["The Dispatch","/news","World","Today's edition","Browse the latest reporting.","News navigation","News edition","The Dispatch"],
+  Account: ["Field Cloud","/account","Settings","Account settings","Manage your profile and notifications.","Account navigation","Account settings","Field Cloud"],
+} as const;
+
+function example(
+  context: keyof typeof contexts,
+  mode: "standard" | "standardDark" | "narrow" | "narrowDark" | "full" | "fullDark" | "sticky" | "compact" | "labeled" | "customSkip",
+): LayoutProps {
+  const [brand, href, section, title, content, navigationLabel, mainLabel, owner] = contexts[context];
+  const contentWidth = mode.startsWith("narrow") ? "narrow" : mode.startsWith("full") ? "full" : "standard";
+  return {
+    header: {
+      brand,
+      brandHref: href,
+      navigationLabel,
+      links: [{ label: section, href: href + "/current", current: true }, { label: "Support", href: href + "/support" }],
+      sticky: mode === "sticky",
+      size: mode === "compact" ? "compact" : undefined,
+    },
+    footer: { label: `© 2025 ${owner}`, children: ["Privacy", "Terms"] },
+    children: <><h1>{title}</h1><p>{content}</p></>,
+    contentWidth,
+    inverted: mode.endsWith("Dark"),
+    mainLabel: mode === "labeled" ? mainLabel : undefined,
+    skipLabel: mode === "customSkip" ? `Skip to ${mainLabel.toLowerCase()}` : undefined,
+  };
+}
+
+export const layoutScenarios = {
+  Default: example("Dashboard", "standard"),
+  DashboardStandardDark: example("Dashboard", "standardDark"),
+  DashboardNarrow: example("Dashboard", "narrow"),
+  DashboardNarrowDark: example("Dashboard", "narrowDark"),
+  DashboardFull: example("Dashboard", "full"),
+  DashboardFullDark: example("Dashboard", "fullDark"),
+  DashboardSticky: example("Dashboard", "sticky"),
+  DashboardCompact: example("Dashboard", "compact"),
+  DashboardLabeled: example("Dashboard", "labeled"),
+  DashboardCustomSkip: example("Dashboard", "customSkip"),
+  ShopStandard: example("Shop", "standard"),
+  ShopStandardDark: example("Shop", "standardDark"),
+  ShopNarrow: example("Shop", "narrow"),
+  ShopNarrowDark: example("Shop", "narrowDark"),
+  ShopFull: example("Shop", "full"),
+  ShopFullDark: example("Shop", "fullDark"),
+  ShopSticky: example("Shop", "sticky"),
+  ShopCompact: example("Shop", "compact"),
+  ShopLabeled: example("Shop", "labeled"),
+  ShopCustomSkip: example("Shop", "customSkip"),
+  DocsStandard: example("Docs", "standard"),
+  DocsStandardDark: example("Docs", "standardDark"),
+  DocsNarrow: example("Docs", "narrow"),
+  DocsNarrowDark: example("Docs", "narrowDark"),
+  DocsFull: example("Docs", "full"),
+  DocsFullDark: example("Docs", "fullDark"),
+  DocsSticky: example("Docs", "sticky"),
+  DocsCompact: example("Docs", "compact"),
+  DocsLabeled: example("Docs", "labeled"),
+  DocsCustomSkip: example("Docs", "customSkip"),
+  NewsStandard: example("News", "standard"),
+  NewsStandardDark: example("News", "standardDark"),
+  NewsNarrow: example("News", "narrow"),
+  NewsNarrowDark: example("News", "narrowDark"),
+  NewsFull: example("News", "full"),
+  NewsFullDark: example("News", "fullDark"),
+  NewsSticky: example("News", "sticky"),
+  NewsCompact: example("News", "compact"),
+  NewsLabeled: example("News", "labeled"),
+  NewsCustomSkip: example("News", "customSkip"),
+  AccountStandard: example("Account", "standard"),
+  AccountStandardDark: example("Account", "standardDark"),
+  AccountNarrow: example("Account", "narrow"),
+  AccountNarrowDark: example("Account", "narrowDark"),
+  AccountFull: example("Account", "full"),
+  AccountFullDark: example("Account", "fullDark"),
+  AccountSticky: example("Account", "sticky"),
+  AccountCompact: example("Account", "compact"),
+  AccountLabeled: example("Account", "labeled"),
+  AccountCustomSkip: example("Account", "customSkip"),
+} satisfies Record<string, LayoutProps>;

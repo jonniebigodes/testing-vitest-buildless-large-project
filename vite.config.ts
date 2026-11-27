@@ -12,9 +12,11 @@ const dirname =
   typeof __dirname !== "undefined"
     ? __dirname
     : path.dirname(fileURLToPath(import.meta.url));
+const publicDir = path.join(dirname, "public");
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
+  publicDir,
   plugins: [react({ jsxImportSource: "@emotion/react" })],
   test: {
     projects: [
@@ -42,6 +44,7 @@ export default defineConfig({
         },
       },
       {
+        publicDir,
         plugins: [
           chromaticPlugin({
             disableAutoSnapshot: true,

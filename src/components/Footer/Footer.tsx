@@ -35,17 +35,17 @@ const Footer = ({
   onLinkClick,
 }: FooterProps) => {
   const t = useTheme();
-  const baseColor = customColor ?? t.color.slate800;
-  const backgroundColor = inverted ? t.color.white : t.color.yellow400;
-  const textColor = inverted ? t.color.slate800 : t.color.white;
-  const linkColor = inverted ? t.color.blue500 : t.color.blue200;
-  const linkHoverColor = inverted ? t.color.blue600 : t.color.blue50;
+  const backgroundColor = inverted ? t.color.white : customColor ?? t.color.yellow400;
+  const textColor = inverted || !customColor ? t.color.slate800 : t.color.white;
+  const linkColor = inverted ? t.color.blue600 : customColor ? t.color.blue200 : t.color.slate900;
+  const linkHoverColor = inverted ? t.color.blue600 : customColor ? t.color.blue50 : t.color.slate700;
   const borderColor = inverted ? t.color.slate200 : t.color.slate700;
 
   return (
     <footer
       css={{
         width: "100%",
+        boxSizing: "border-box",
         backgroundColor,
         borderTop: `1px solid ${borderColor}`,
         padding: `${t.spacing[6]} ${t.spacing[8]}`,
@@ -63,6 +63,7 @@ const Footer = ({
       >
         {children && children.length > 0 && (
           <nav
+            aria-label="Footer navigation"
             css={{
               display: "flex",
               gap: t.spacing[6],
@@ -71,11 +72,15 @@ const Footer = ({
             }}
           >
             {children.map((link, index) => (
-              <a
+              <button
                 key={index}
+                type="button"
                 css={{
+                  border: 0,
+                  padding: 0,
+                  background: "transparent",
                   color: linkColor,
-                  textDecoration: "none",
+                  fontFamily: "inherit",
                   fontSize: t.fontSize[14],
                   cursor: "pointer",
                   transition: "color 0.2s ease",
@@ -87,7 +92,7 @@ const Footer = ({
                 onClick={() => onLinkClick?.(link)}
               >
                 {link}
-              </a>
+              </button>
             ))}
           </nav>
         )}

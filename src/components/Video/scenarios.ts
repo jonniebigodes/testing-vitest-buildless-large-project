@@ -1,0 +1,157 @@
+import { coast, coastSmall, coastVideo, english, portuguese } from '../../assets/component-media';
+import type { VideoProps, VideoTrack } from './Video';
+
+const captions: VideoTrack = {
+  src: english,
+  kind: 'captions',
+  srcLang: 'en',
+  label: 'English',
+};
+const subtitles: VideoTrack = {
+  src: portuguese,
+  kind: 'subtitles',
+  srcLang: 'pt',
+  label: 'Português',
+};
+const video = (extras: Partial<VideoProps> = {}): VideoProps => ({
+  label: 'A view of the sandstone coast',
+  src: coastVideo,
+  poster: coast,
+  width: 320,
+  height: 180,
+  ...extras,
+});
+
+export const scenarios = {
+  Default: video(),
+  Wide: video({ width: 416, height: 234 }),
+  Compact: video({ width: 192, height: 108 }),
+  Small: video({ width: 144, height: 81 }),
+  TallFrame: video({ width: 184, height: 248 }),
+  SquareFrame: video({ width: 232, height: 232 }),
+  PanoramaFrame: video({ width: 384, height: 128 }),
+  Rounded: video({ rounded: true }),
+  RoundedCompact: video({ width: 208, height: 117, rounded: true }),
+  RoundedSquare: video({
+    width: 192,
+    height: 192,
+    rounded: true,
+    fit: 'cover',
+  }),
+  Cover: video({ width: 264, height: 144, fit: 'cover' }),
+  Contain: video({ width: 264, height: 144, fit: 'contain' }),
+  Fill: video({ width: 264, height: 144, fit: 'fill' }),
+  ScaleDown: video({ width: 384, height: 256, fit: 'scale-down' }),
+  NaturalClip: video({ width: 240, height: 128, fit: 'none' }),
+  AlignTop: video({ width: 288, height: 112, fit: 'cover', position: 'top' }),
+  AlignBottom: video({
+    width: 288,
+    height: 112,
+    fit: 'cover',
+    position: 'bottom',
+  }),
+  AlignLeft: video({ width: 144, height: 224, fit: 'cover', position: 'left' }),
+  AlignRight: video({
+    width: 144,
+    height: 224,
+    fit: 'cover',
+    position: 'right',
+  }),
+  AlignOffset: video({
+    width: 144,
+    height: 224,
+    fit: 'cover',
+    position: '24% 75%',
+  }),
+  NoControls: video({ controls: false }),
+  NoControlsRounded: video({
+    controls: false,
+    rounded: true,
+    width: 280,
+    height: 160,
+  }),
+  NoControlsSquare: video({
+    controls: false,
+    rounded: true,
+    width: 184,
+    height: 184,
+    fit: 'cover',
+  }),
+  Muted: video({ muted: true }),
+  Loop: video({ loop: true }),
+  MutedLoop: video({
+    muted: true,
+    loop: true,
+    controls: false,
+    width: 288,
+    height: 162,
+  }),
+  PreloadNone: video({ preload: 'none' }),
+  PreloadMetadata: video({ preload: 'metadata', width: 304, height: 171 }),
+  PreloadAuto: video({ preload: 'auto', width: 336, height: 189 }),
+  InlinePlayback: video({ playsInline: true, width: 340, height: 190 }),
+  NativeFullscreenPlayback: video({
+    playsInline: false,
+    width: 340,
+    height: 190,
+  }),
+  WithoutPoster: video({ poster: undefined }),
+  PosterOnly: video({ src: undefined, preload: 'none' }),
+  LowResolutionPoster: video({ poster: coastSmall }),
+  RoundedPosterOnly: video({
+    src: undefined,
+    width: 224,
+    height: 224,
+    rounded: true,
+    fit: 'cover',
+  }),
+  SourceElement: video({
+    src: undefined,
+    sources: [{ src: coastVideo, type: 'video/webm' }],
+  }),
+  SourceWithoutMime: video({ src: undefined, sources: [{ src: coastVideo }] }),
+  SourceFallback: video({
+    src: undefined,
+    sources: [
+      { src: 'data:video/nope,', type: 'video/nope' },
+      { src: coastVideo, type: 'video/webm' },
+    ],
+  }),
+  WithCaptions: video({ tracks: [captions] }),
+  DefaultCaptions: video({ tracks: [{ ...captions, default: true }] }),
+  WithSubtitles: video({ tracks: [subtitles] }),
+  WithLocalizedTracks: video({ tracks: [captions, subtitles] }),
+  DefaultLocalizedSubtitle: video({
+    tracks: [captions, { ...subtitles, default: true }],
+  }),
+  DownloadFallback: video({ fallbackHref: coastVideo }),
+  FallbackWithoutSource: video({
+    src: undefined,
+    fallbackHref: coastVideo,
+    width: 256,
+    height: 144,
+  }),
+  LocalizedLabel: video({
+    label: 'Vista da costa de arenito',
+    width: 328,
+    height: 184,
+  }),
+  TitleText: video({
+    title: 'Visit the sandstone coast',
+    width: 328,
+    height: 184,
+  }),
+  AspectRatioFromMedia: video({
+    width: 288,
+    height: undefined,
+    poster: undefined,
+    preload: 'auto',
+  }),
+  Playback: video({ preload: 'auto', width: 352, height: 198 }),
+  SeekAndPause: video({
+    preload: 'auto',
+    muted: true,
+    width: 294,
+    height: 165,
+  }),
+};

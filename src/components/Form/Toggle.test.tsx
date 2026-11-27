@@ -3,7 +3,7 @@ import { describe, expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { renderScenario } from "../../test-setup";
 import Toggle, { type ToggleProps } from "./Toggle";
-import { scenarios } from "./scenarios";
+import { scenarios } from "./Toggle.scenarios";
 
 const cases = Object.entries<ToggleProps>(scenarios).map(([name, props]) => ({
   name,
