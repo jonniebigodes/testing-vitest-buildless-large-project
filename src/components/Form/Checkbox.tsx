@@ -1,6 +1,6 @@
 import { useTheme } from '@emotion/react';
 import type { ChangeEvent, ReactNode } from 'react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 export interface CheckboxProps {
   checked?: boolean;
@@ -10,6 +10,8 @@ export interface CheckboxProps {
   name?: string;
   value?: string;
   readOnly?: boolean;
+  indeterminate?: boolean;
+  inverted?: boolean;
   children?: ReactNode;
 }
 
@@ -21,21 +23,25 @@ const Checkbox = ({
   name,
   value = 'on',
   readOnly = false,
+  indeterminate = false,
+  inverted = false,
   children,
 }: CheckboxProps) => {
   const t = useTheme();
-  const [isChecked, setIsChecked] = useState(checked || false);
+  const [internalChecked, setInternalChecked] = useState(checked ?? false);
+  const isChecked = checked ?? internalChecked;
+  const inputRef = useRef<HTMLInputElement>(null);
+  const marked = isChecked || indeterminate;
 
   useEffect(() => {
-    if (checked !== undefined) {
-      setIsChecked(checked);
-    }
-  }, [checked]);
+    if (inputRef.current) inputRef.current.indeterminate = indeterminate;
+  }, [indeterminate]);
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (readOnly) return;
     const next = event.target.checked;
-    if (checked === undefined) setIsChecked(next);
+    event.target.indeterminate = indeterminate;
+    if (checked === undefined) setInternalChecked(next);
     onCheckedChange?.({ checked: next });
   };
 
@@ -50,6 +56,7 @@ const Checkbox = ({
       }}
     >
       <input
+        ref={inputRef}
         type="checkbox"
         checked={isChecked}
         onChange={handleChange}
@@ -68,6 +75,10 @@ const Checkbox = ({
           clip: 'rect(0 0 0 0)',
           whiteSpace: 'nowrap',
           border: 0,
+          '&:focus-visible + span': {
+            outline: `2px solid ${t.color.blue500}`,
+            outlineOffset: 2,
+          },
         }}
       />
       <span
@@ -76,12 +87,12 @@ const Checkbox = ({
           width: t.spacing[5],
           height: t.spacing[5],
           border: '2px solid',
-          borderColor: isChecked ? t.color.blue500 : t.color.slate300,
+          borderColor: marked ? t.color.blue500 : t.color.slate300,
           borderRadius: t.spacing[1],
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: isChecked ? t.color.blue500 : t.color.white,
+          backgroundColor: marked ? t.color.blue500 : inverted ? t.color.slate800 : t.color.white,
           transition: 'all 0.2s ease',
           flexShrink: 0,
         }}
@@ -93,7 +104,7 @@ const Checkbox = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            visibility: isChecked ? 'visible' : 'hidden',
+            visibility: marked ? 'visible' : 'hidden',
           }}
         >
           <svg
@@ -104,7 +115,7 @@ const Checkbox = ({
             xmlns="http://www.w3.org/2000/svg"
           >
             <path
-              d="M10 3L4.5 8.5L2 6"
+              d={indeterminate ? 'M2 6H10' : 'M10 3L4.5 8.5L2 6'}
               stroke="white"
               strokeWidth="2"
               strokeLinecap="round"
@@ -117,7 +128,7 @@ const Checkbox = ({
         <span
           css={{
             fontSize: t.fontSize[14],
-            color: t.color.slate700,
+            color: inverted ? t.color.white : t.color.slate700,
             cursor: disabled ? 'not-allowed' : 'pointer',
             userSelect: 'none',
           }}

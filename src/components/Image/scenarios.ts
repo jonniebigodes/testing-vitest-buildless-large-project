@@ -1,10 +1,10 @@
-import { coast, coastSmall } from '../../assets/component-media';
+import { mountainPhoto, mountainThumbnail } from '../../assets/component-media';
 import type { ImageProps } from './Image';
 
 const broken = 'data:image/png;base64,AAAA';
 const photo = (extras: Partial<ImageProps> = {}): ImageProps => ({
-  src: coast,
-  alt: 'Sandstone cliffs over a calm teal sea',
+  src: mountainPhoto,
+  alt: 'Snow-covered peaks behind a green ridge',
   width: 320,
   height: 200,
   ...extras,
@@ -17,14 +17,14 @@ export const scenarios = {
   PortraitCrop: photo({ width: 160, height: 224 }),
   SquareThumbnail: photo({ width: 112, height: 112 }),
   LargeSquare: photo({ width: 288, height: 288 }),
-  SmallThumbnail: photo({ src: coastSmall, width: 56, height: 56 }),
+  SmallThumbnail: photo({ src: mountainThumbnail, width: 56, height: 56 }),
   FullDetail: photo({ width: 480, height: 320 }),
   Widescreen: photo({ width: 384, height: 216 }),
   Cover: photo({ width: 280, height: 112, fit: 'cover' }),
   Contain: photo({ width: 280, height: 112, fit: 'contain' }),
   Fill: photo({ width: 280, height: 112, fit: 'fill' }),
   ScaleDown: photo({
-    src: coastSmall,
+    src: mountainThumbnail,
     width: 384,
     height: 260,
     fit: 'scale-down',
@@ -33,7 +33,7 @@ export const scenarios = {
   PortraitContain: photo({ width: 144, height: 224, fit: 'contain' }),
   SquareContain: photo({ width: 176, height: 176, fit: 'contain' }),
   SmallContain: photo({
-    src: coastSmall,
+    src: mountainThumbnail,
     width: 80,
     height: 64,
     fit: 'contain',
@@ -66,7 +66,7 @@ export const scenarios = {
   LargeRadius: photo({ radius: 'large', width: 288, height: 192 }),
   CircularPortrait: photo({ radius: 'circle', width: 144, height: 144 }),
   CircularThumbnail: photo({
-    src: coastSmall,
+    src: mountainThumbnail,
     radius: 'circle',
     width: 64,
     height: 64,
@@ -86,19 +86,19 @@ export const scenarios = {
   Decorative: photo({ alt: '', width: 280, height: 160 }),
   DecorativeRound: photo({ alt: '', radius: 'circle', width: 96, height: 96 }),
   LocalizedAlt: photo({
-    alt: 'Falésias de arenito sobre um mar calmo',
+    alt: 'Picos nevados atrás de uma encosta verde',
     width: 304,
     height: 190,
   }),
   LongAlt: photo({
-    alt: 'Layers of sandstone rise above calm turquoise water beside a pale blue horizon.',
+    alt: 'Snow-covered peaks rise behind a green ridge under a clear blue sky.',
     width: 340,
     height: 208,
   }),
-  TitleText: photo({ title: 'Sandstone coast', width: 240, height: 150 }),
+  TitleText: photo({ title: 'Mountain peaks', width: 240, height: 150 }),
   NaturalRatio: photo({ width: 256, height: undefined }),
   IntrinsicSize: photo({
-    src: coastSmall,
+    src: mountainThumbnail,
     width: undefined,
     height: undefined,
   }),
@@ -109,27 +109,27 @@ export const scenarios = {
   HighPriority: photo({ fetchPriority: 'high', width: 416, height: 240 }),
   LowPriority: photo({ fetchPriority: 'low', width: 160, height: 100 }),
   ResponsiveDensity: photo({
-    src: coastSmall,
-    srcSet: `${coastSmall} 1x, ${coast} 2x`,
+    src: mountainThumbnail,
+    srcSet: `${mountainThumbnail} 1x, ${mountainPhoto} 2x`,
     width: 176,
     height: 112,
   }),
   ResponsiveSizes: photo({
-    src: coastSmall,
-    srcSet: `${coastSmall} 352w, ${coast} 800w`,
+    src: mountainThumbnail,
+    srcSet: `${mountainThumbnail} 352w, ${mountainPhoto} 800w`,
     sizes: '320px',
   }),
-  WithFallback: photo({ src: broken, fallbackSrc: coastSmall }),
+  WithFallback: photo({ src: broken, fallbackSrc: mountainThumbnail }),
   RoundedFallback: photo({
     src: broken,
-    fallbackSrc: coastSmall,
+    fallbackSrc: mountainThumbnail,
     radius: 'circle',
     width: 112,
     height: 112,
   }),
   UnavailableImage: photo({
     src: broken,
-    alt: 'Coastline image unavailable',
+    alt: 'Mountain image unavailable',
     width: 240,
     height: 136,
   }),

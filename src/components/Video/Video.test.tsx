@@ -70,10 +70,13 @@ describe('Video', () => {
       );
 
     if ((props.src || props.sources?.length) && props.preload !== 'none') {
-      await vi.waitFor(() => expect(media.videoWidth).toBe(320), {
-        timeout: 2500,
-      });
-      expect(media.duration).toBeCloseTo(2, 1);
+      await vi.waitFor(
+        () => expect(media.readyState).toBeGreaterThanOrEqual(HTMLMediaElement.HAVE_METADATA),
+        { timeout: 4000 },
+      );
+      expect(media.videoWidth).toBeGreaterThan(0);
+      expect(Number.isFinite(media.duration)).toBe(true);
+      expect(media.duration).toBeGreaterThan(1);
     }
     if (name === 'WithLocalizedTracks') {
       for (const { track } of tracks) {

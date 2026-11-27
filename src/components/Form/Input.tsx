@@ -1,5 +1,5 @@
 import { useTheme } from '@emotion/react';
-import type { InputHTMLAttributes } from 'react';
+import type { InputHTMLAttributes, Ref } from 'react';
 
 export interface InputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'placeholder'> {
@@ -17,6 +17,7 @@ export interface InputProps
    * Input type (text, email, password, etc.)
    */
   type?: string;
+  ref?: Ref<HTMLInputElement>;
 }
 
 const Input = ({

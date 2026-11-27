@@ -1,11 +1,11 @@
-import { coast, coastSmall } from '../../assets/component-media';
+import { mountainPhoto, mountainThumbnail } from '../../assets/component-media';
 import type { CardProps } from './Card';
 
-const media = { src: coast, alt: 'Sandstone cliffs above teal water' };
-const decorativeMedia = { src: coast, alt: '' };
+const media = { src: mountainPhoto, alt: 'Snow-covered peaks behind a green ridge' };
+const decorativeMedia = { src: mountainPhoto, alt: '' };
 const trip: CardProps = {
-  title: 'Sandstone coast',
-  description: 'Plan a quiet afternoon beside the water.',
+  title: 'Mountain peaks',
+  description: 'Plan an afternoon in the mountains.',
 };
 const documentCard: CardProps = {
   title: 'Workspace guide',
@@ -32,7 +32,7 @@ export const scenarios = {
   WithEyebrow: article({ eyebrow: 'Getting started' }),
   WithMedia: featured(),
   DecorativeMedia: featured({ media: decorativeMedia }),
-  SmallMediaSource: featured({ media: { ...media, src: coastSmall } }),
+  SmallMediaSource: featured({ media: { ...media, src: mountainThumbnail } }),
   LinkedTitle: article({ href: '#guide' }),
   LinkedMediaCard: featured({ href: '#visit' }),
   ExternalDestination: article({ href: 'https://example.com/guide' }),
@@ -52,7 +52,7 @@ export const scenarios = {
   CompleteTravelCard: featured({
     eyebrow: 'Weekend trip',
     href: '#visit',
-    children: 'Allow three hours for the coastal walk.',
+    children: 'Allow three hours for the mountain walk.',
     footer: 'Free outdoor activity',
   }),
   Outlined: article({ variant: 'outlined', eyebrow: 'Reference' }),
@@ -121,8 +121,8 @@ export const scenarios = {
       'monthly-workspace-overview-for-operational-reports-january-to-december',
   }),
   LocalizedCopy: featured({
-    title: 'Costa de arenito',
-    description: 'Planeie uma tarde tranquila junto ao mar.',
+    title: 'Picos de montanha',
+    description: 'Planeie uma tarde na montanha.',
     eyebrow: 'Destinos',
   }),
   RightToLeftCopy: article({
@@ -144,10 +144,10 @@ export const scenarios = {
     variant: 'filled',
   }),
   TripSummary: featured({
-    title: 'Coastal trail',
+    title: 'Mountain trail',
     eyebrow: '2 hour walk',
     orientation: 'horizontal',
-    description: 'Follow the marked paths along the cliff.',
+    description: 'Follow the marked paths along the ridge.',
     footer: 'Moderate difficulty',
   }),
   KeyboardLink: article({

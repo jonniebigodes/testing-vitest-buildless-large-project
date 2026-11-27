@@ -24,3 +24,9 @@ export type { OTPInputProps } from './OTPInput';
 
 export { default as Toggle } from './Toggle';
 export type { ToggleProps } from './Toggle';
+
+export { default as MaskedInput } from './MaskedInput';
+export type { MaskedInputProps } from './MaskedInput';
+
+export { default as SearchField } from './SearchField';
+export type { SearchFieldProps } from './SearchField';

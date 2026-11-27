@@ -1,22 +1,25 @@
-import { coast, coastSmall, coastVideo, english, portuguese } from '../../assets/component-media';
+import { flowerPoster, flowerPosterSmall, flowerVideo } from '../../assets/component-media';
 import type { VideoProps, VideoTrack } from './Video';
 
+const cue = (text: string) =>
+  `data:text/vtt;charset=utf-8,${encodeURIComponent(`WEBVTT\n\n00:00:00.000 --> 00:00:02.000\n${text}\n`)}`;
+
 const captions: VideoTrack = {
-  src: english,
+  src: cue('A bee visits a purple flower.'),
   kind: 'captions',
   srcLang: 'en',
   label: 'English',
 };
 const subtitles: VideoTrack = {
-  src: portuguese,
+  src: cue('Uma abelha pousa numa flor roxa.'),
   kind: 'subtitles',
   srcLang: 'pt',
   label: 'Português',
 };
 const video = (extras: Partial<VideoProps> = {}): VideoProps => ({
-  label: 'A view of the sandstone coast',
-  src: coastVideo,
-  poster: coast,
+  label: 'A bee visiting a flower',
+  src: flowerVideo,
+  poster: flowerPoster,
   width: 320,
   height: 180,
   ...extras,
@@ -97,7 +100,7 @@ export const scenarios = {
   }),
   WithoutPoster: video({ poster: undefined }),
   PosterOnly: video({ src: undefined, preload: 'none' }),
-  LowResolutionPoster: video({ poster: coastSmall }),
+  LowResolutionPoster: video({ poster: flowerPosterSmall }),
   RoundedPosterOnly: video({
     src: undefined,
     width: 224,
@@ -107,14 +110,14 @@ export const scenarios = {
   }),
   SourceElement: video({
     src: undefined,
-    sources: [{ src: coastVideo, type: 'video/webm' }],
+    sources: [{ src: flowerVideo, type: 'video/webm' }],
   }),
-  SourceWithoutMime: video({ src: undefined, sources: [{ src: coastVideo }] }),
+  SourceWithoutMime: video({ src: undefined, sources: [{ src: flowerVideo }] }),
   SourceFallback: video({
     src: undefined,
     sources: [
       { src: 'data:video/nope,', type: 'video/nope' },
-      { src: coastVideo, type: 'video/webm' },
+      { src: flowerVideo, type: 'video/webm' },
     ],
   }),
   WithCaptions: video({ tracks: [captions] }),
@@ -124,20 +127,20 @@ export const scenarios = {
   DefaultLocalizedSubtitle: video({
     tracks: [captions, { ...subtitles, default: true }],
   }),
-  DownloadFallback: video({ fallbackHref: coastVideo }),
+  DownloadFallback: video({ fallbackHref: flowerVideo }),
   FallbackWithoutSource: video({
     src: undefined,
-    fallbackHref: coastVideo,
+    fallbackHref: flowerVideo,
     width: 256,
     height: 144,
   }),
   LocalizedLabel: video({
-    label: 'Vista da costa de arenito',
+    label: 'Uma abelha numa flor',
     width: 328,
     height: 184,
   }),
   TitleText: video({
-    title: 'Visit the sandstone coast',
+    title: 'A closer look at a flower',
     width: 328,
     height: 184,
   }),
