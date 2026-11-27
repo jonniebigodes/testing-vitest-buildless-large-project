@@ -1,9 +1,11 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { renderScenario } from "../../test-setup";
 import Tabs, { type TabsProps } from "./Tabs";
 import { scenarios } from "./scenarios";
+
+configure({ title: "src/components/Tabs/Tabs" });
 
 const cases = Object.entries<TabsProps>(scenarios).map(([name, props]) => ({
   name,

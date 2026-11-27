@@ -1,9 +1,11 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test } from "vitest";
 import { renderScenario } from "../../test-setup";
 import { theme } from "../../tokens/theme";
 import Tag, { type TagProps } from "./Tag";
 import { scenarios } from "./Tag.scenarios";
+
+configure({ title: "src/components/Tag/Tag" });
 
 const cases = Object.entries<TagProps>(scenarios).map(([name, props]) => ({ name, props }));
 const fontSizes = { small: "11px", medium: "12px", large: "14px" };

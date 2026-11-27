@@ -1,9 +1,11 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { expect, test } from "vitest";
 import { renderScenario } from "../../test-setup";
 import { theme } from "../../tokens/theme";
 import Spinner, { type SpinnerProps } from "./Spinner";
 import { spinnerScenarios } from "./Spinner.scenarios";
+
+configure({ title: "src/components/Spinner/Spinner" });
 
 const cases = Object.entries<SpinnerProps>(spinnerScenarios)
   .map(([name, props]) => ({ name, props }));

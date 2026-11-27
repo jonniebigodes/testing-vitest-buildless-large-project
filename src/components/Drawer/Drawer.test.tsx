@@ -1,9 +1,11 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { renderScenario } from "../../test-setup";
 import Drawer, { type DrawerProps } from "./Drawer";
 import { scenarios } from "./scenarios";
+
+configure({ title: "src/components/Drawer/Drawer" });
 
 const cases = Object.entries<DrawerProps>(scenarios).map(([name, props]) => ({
   name,

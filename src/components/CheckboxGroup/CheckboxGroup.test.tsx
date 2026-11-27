@@ -1,9 +1,11 @@
-import { takeSnapshot } from '@chromatic-com/vitest';
+import { configure, takeSnapshot } from '@chromatic-com/vitest';
 import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { renderScenario } from '../../test-setup';
 import CheckboxGroup, { type CheckboxGroupProps } from './CheckboxGroup';
 import { checkboxCases } from './CheckboxGroup.scenarios';
+
+configure({ title: 'src/components/CheckboxGroup/CheckboxGroup' });
 
 const cases = Object.entries<CheckboxGroupProps>(checkboxCases).map(([name, props]) => ({ name, props }));
 

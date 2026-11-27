@@ -1,9 +1,11 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { renderScenario } from "../../test-setup";
 import Slider, { type SliderProps } from "./Slider";
 import { scenarios } from "./scenarios";
+
+configure({ title: "src/components/Slider/Slider" });
 
 const cases = Object.entries<SliderProps>(scenarios).map(([name, props]) => ({
   name,

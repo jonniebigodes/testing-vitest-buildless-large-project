@@ -1,9 +1,11 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test } from "vitest";
 import { renderScenario } from "../../test-setup";
 import { theme } from "../../tokens/theme";
 import Progress, { type ProgressProps } from "./Progress";
 import { scenarios } from "./Progress.scenarios";
+
+configure({ title: "src/components/Progress/Progress" });
 
 const cases = Object.entries<ProgressProps>(scenarios).map(([name, props]) => ({ name, props }));
 const heights = { small: "8px", medium: "12px", large: "16px" };

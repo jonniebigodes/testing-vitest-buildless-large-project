@@ -1,9 +1,11 @@
-import { takeSnapshot } from '@chromatic-com/vitest';
+import { configure, takeSnapshot } from '@chromatic-com/vitest';
 import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { renderScenario } from '../../test-setup';
 import GuidedTourExample from './GuidedTourExample';
 import { tourCases, type TourCase } from './GuidedTour.scenarios';
+
+configure({ title: 'src/components/GuidedTour/GuidedTour' });
 
 const cases = Object.entries<TourCase>(tourCases).map(([name, props]) => ({ name, props }));
 

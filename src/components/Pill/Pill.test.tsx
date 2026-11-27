@@ -1,9 +1,11 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test, vi } from "vitest";
 import { renderScenario } from "../../test-setup";
 import { theme } from "../../tokens/theme";
 import Pill, { type PillProps } from "./Pill";
 import { scenarios } from "./Pill.scenarios";
+
+configure({ title: "src/components/Pill/Pill" });
 
 const cases = Object.entries<PillProps>(scenarios).map(([name, props]) => ({ name, props }));
 const heights = { small: "24px", medium: "32px", large: "40px" };

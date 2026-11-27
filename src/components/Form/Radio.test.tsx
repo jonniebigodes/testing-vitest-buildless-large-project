@@ -1,9 +1,11 @@
-import { takeSnapshot } from '@chromatic-com/vitest';
+import { configure, takeSnapshot } from '@chromatic-com/vitest';
 import { describe, expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { renderScenario } from '../../test-setup';
 import { RadioExample } from './FormScenario';
 import { radioScenarios } from './Radio.scenarios';
+
+configure({ title: 'src/components/Form/Radio' });
 
 const cases = Object.entries(radioScenarios).map(([name, scenario]) => ({
   name,

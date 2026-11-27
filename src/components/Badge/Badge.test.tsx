@@ -1,9 +1,11 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { expect, test } from "vitest";
 import { renderScenario } from "../../test-setup";
 import { theme } from "../../tokens/theme";
 import Badge, { type BadgeProps } from "./Badge";
 import { badgeScenarios } from "./Badge.scenarios";
+
+configure({ title: "src/components/Badge/Badge" });
 
 const cases = Object.entries<BadgeProps>(badgeScenarios)
   .map(([name, props]) => ({ name, props }));

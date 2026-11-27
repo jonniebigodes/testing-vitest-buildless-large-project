@@ -1,8 +1,10 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import type { ReactNode } from "react";
 import { describe, expect, test } from "vitest";
 import { renderScenario } from "../../test-setup";
 import Label from "./Label";
+
+configure({ title: "src/components/Form/Label" });
 
 const render = (ui: ReactNode) => renderScenario(ui, "centered");
 

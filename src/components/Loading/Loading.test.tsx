@@ -1,8 +1,10 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { expect, test } from "vitest";
 import { renderScenario } from "../../test-setup";
 import Loading, { type LoadingProps } from "./Loading";
 import { loadingScenarios } from "./Loading.scenarios";
+
+configure({ title: "src/components/Loading/Loading" });
 
 const cases = Object.entries<LoadingProps>(loadingScenarios)
   .map(([name, props]) => ({ name, props }));

@@ -1,8 +1,10 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test } from "vitest";
 import { renderScenario } from "../../test-setup";
 import Timeline, { type TimelineProps } from "./Timeline";
 import { scenarios } from "./Timeline.scenarios";
+
+configure({ title: "src/components/Timeline/Timeline" });
 
 const cases = Object.entries<TimelineProps>(scenarios).map(([name, props]) => ({ name, props }));
 const statuses = { completed: "Completed", current: "Current", upcoming: "Upcoming", failed: "Failed" };

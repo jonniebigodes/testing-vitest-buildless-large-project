@@ -1,10 +1,12 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import { renderScenario } from "../../test-setup";
 import { theme } from "../../tokens/theme";
 import Layout, { type LayoutProps } from "./Layout";
 import { layoutScenarios } from "./Layout.scenarios";
+
+configure({ title: "src/components/Layout/Layout" });
 
 const cases = Object.entries<LayoutProps>(layoutScenarios)
   .map(([name, props]) => ({ name, props }));

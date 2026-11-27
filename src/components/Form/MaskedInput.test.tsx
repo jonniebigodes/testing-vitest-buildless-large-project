@@ -1,9 +1,11 @@
-import { takeSnapshot } from '@chromatic-com/vitest';
+import { configure, takeSnapshot } from '@chromatic-com/vitest';
 import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { renderScenario } from '../../test-setup';
 import MaskedInput from './MaskedInput';
 import { maskCases, type MaskCase } from './MaskedInput.scenarios';
+
+configure({ title: 'src/components/Form/MaskedInput' });
 
 const cases = Object.entries<MaskCase>(maskCases).map(([name, fixture]) => ({ name, ...fixture }));
 

@@ -1,9 +1,11 @@
 import { describe, expect, test } from "vitest";
 import { useState } from "react";
 import { CalendarDate } from "@internationalized/date";
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { renderScenario } from "../../test-setup";
 import DatePicker, { type DateValue } from "./DatePicker";
+
+configure({ title: "src/components/DatePicker/DatePicker" });
 
 function ControlledExample() {
   const [value, setValue] = useState<DateValue[]>([

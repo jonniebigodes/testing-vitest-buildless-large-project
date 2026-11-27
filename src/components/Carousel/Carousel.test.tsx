@@ -1,9 +1,11 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { renderScenario } from "../../test-setup";
 import Carousel, { type CarouselProps } from "./Carousel";
 import { scenarios } from "./scenarios";
+
+configure({ title: "src/components/Carousel/Carousel" });
 
 const cases = Object.entries<CarouselProps>(scenarios).map(([name, props]) => ({
   name,

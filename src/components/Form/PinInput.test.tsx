@@ -1,9 +1,11 @@
-import { takeSnapshot } from '@chromatic-com/vitest';
+import { configure, takeSnapshot } from '@chromatic-com/vitest';
 import { describe, expect, test, vi } from 'vitest';
 import { userEvent, type Locator } from 'vitest/browser';
 import { renderScenario } from '../../test-setup';
 import { PinInputExample } from './FormScenario';
 import { pinInputScenarios } from './PinInput.scenarios';
+
+configure({ title: 'src/components/Form/PinInput' });
 
 const cases = Object.entries(pinInputScenarios).map(([name, scenario]) => ({
   name,

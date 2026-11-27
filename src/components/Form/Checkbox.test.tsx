@@ -1,8 +1,10 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { useState, type ReactNode } from "react";
 import { describe, expect, test, vi } from "vitest";
 import { renderScenario } from "../../test-setup";
 import Checkbox from "./Checkbox";
+
+configure({ title: "src/components/Form/Checkbox" });
 
 const render = (ui: ReactNode) => renderScenario(ui, "centered");
 

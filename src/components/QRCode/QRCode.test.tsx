@@ -1,9 +1,11 @@
-import { takeSnapshot } from '@chromatic-com/vitest';
+import { configure, takeSnapshot } from '@chromatic-com/vitest';
 import { expect, test, vi } from 'vitest';
 import { renderScenario } from '../../test-setup';
 import { theme } from '../../tokens/theme';
 import QRCode from './QRCode';
 import { qrCases, type QRCase } from './QRCode.scenarios';
+
+configure({ title: 'src/components/QRCode/QRCode' });
 
 const cases = Object.entries<QRCase>(qrCases).map(([name, fixture]) => ({ name, ...fixture }));
 

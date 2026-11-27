@@ -1,9 +1,11 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test, vi } from "vitest";
 import { renderScenario } from "../../test-setup";
 import { theme } from "../../tokens/theme";
 import Footer, { type FooterProps } from "./Footer";
 import { footerScenarios } from "./Footer.scenarios";
+
+configure({ title: "src/components/Footer/Footer" });
 
 type FooterScenario = FooterProps & {
   label: string;

@@ -1,9 +1,11 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { renderScenario } from "../../test-setup";
 import Tooltip from "./Tooltip";
 import { tooltipDescriptionId, tooltipScenarios, type TooltipScenario } from "./Tooltip.scenarios";
+
+configure({ title: "src/components/Tooltip/Tooltip" });
 
 const cases = Object.entries<TooltipScenario>(tooltipScenarios)
   .map(([name, scenario]) => ({ name, scenario }));

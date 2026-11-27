@@ -1,8 +1,10 @@
-import { takeSnapshot } from '@chromatic-com/vitest';
+import { configure, takeSnapshot } from '@chromatic-com/vitest';
 import { expect, test, vi } from 'vitest';
 import { renderScenario } from '../../test-setup';
 import LogViewer, { type LogViewerProps } from './LogViewer';
 import { logCases } from './LogViewer.scenarios';
+
+configure({ title: 'src/components/LogViewer/LogViewer' });
 
 const cases = Object.entries<LogViewerProps>(logCases).map(([name, props]) => ({ name, props }));
 const atBottom = (element: HTMLElement) => Math.abs(element.scrollHeight - element.clientHeight - element.scrollTop) < 2;

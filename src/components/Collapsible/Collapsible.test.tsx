@@ -1,8 +1,10 @@
 import { describe, expect, test, vi } from "vitest";
 import { useState, type ReactNode } from "react";
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { renderScenario } from "../../test-setup";
 import Collapsible from "./Collapsible";
+
+configure({ title: "src/components/Collapsible/Collapsible" });
 
 function renderExample(ui: ReactNode) {
   return renderScenario(

@@ -1,7 +1,9 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test, vi } from "vitest";
 import { renderScenario } from "../../test-setup";
 import { Avatar, type AvatarProps } from "./Avatar";
+
+configure({ title: "src/components/Avatar/Avatar" });
 
 const avatarUrl = "https://i.pravatar.cc/300";
 const circle = { borderRadius: "50%", overflow: "hidden" };

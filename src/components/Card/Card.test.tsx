@@ -1,9 +1,11 @@
-import { takeSnapshot } from '@chromatic-com/vitest';
+import { configure, takeSnapshot } from '@chromatic-com/vitest';
 import { describe, expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { renderScenario } from '../../test-setup';
 import Card, { type CardProps } from './Card';
 import { scenarios } from './scenarios';
+
+configure({ title: 'src/components/Card/Card' });
 
 const cases = Object.entries<CardProps>(scenarios).map(([name, props]) => ({
   name,

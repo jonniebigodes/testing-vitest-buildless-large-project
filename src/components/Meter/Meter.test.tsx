@@ -1,8 +1,10 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test } from "vitest";
 import { renderScenario } from "../../test-setup";
 import Meter, { type MeterProps } from "./Meter";
 import { scenarios } from "./Meter.scenarios";
+
+configure({ title: "src/components/Meter/Meter" });
 
 const cases = Object.entries<MeterProps>(scenarios).map(([name, props]) => ({ name, props }));
 const heights = { small: "8px", medium: "12px", large: "16px" };

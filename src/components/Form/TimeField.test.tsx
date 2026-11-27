@@ -1,8 +1,10 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { useState, type ReactNode } from "react";
 import { describe, expect, test } from "vitest";
 import { renderScenario } from "../../test-setup";
 import TimeField from "./TimeField";
+
+configure({ title: "src/components/Form/TimeField" });
 
 const render = (ui: ReactNode) => renderScenario(ui, "centered");
 

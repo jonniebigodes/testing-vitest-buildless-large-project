@@ -1,9 +1,11 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { expect, test } from "vitest";
 import { renderScenario } from "../../test-setup";
 import { theme } from "../../tokens/theme";
 import Skeleton, { type SkeletonProps } from "./Skeleton";
 import { skeletonScenarios } from "./Skeleton.scenarios";
+
+configure({ title: "src/components/Skeleton/Skeleton" });
 
 const cases = Object.entries<SkeletonProps>(skeletonScenarios)
   .map(([name, props]) => ({ name, props }));

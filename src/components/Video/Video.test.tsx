@@ -1,8 +1,10 @@
-import { takeSnapshot } from '@chromatic-com/vitest';
+import { configure, takeSnapshot } from '@chromatic-com/vitest';
 import { describe, expect, test, vi } from 'vitest';
 import { renderScenario } from '../../test-setup';
 import Video from './Video';
 import { scenarios } from './scenarios';
+
+configure({ title: 'src/components/Video/Video' });
 
 const cases = Object.entries(scenarios).map(([name, props]) => ({
   name,

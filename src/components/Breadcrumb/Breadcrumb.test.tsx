@@ -1,8 +1,10 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test } from "vitest";
 import { renderScenario } from "../../test-setup";
 import Breadcrumb, { type BreadcrumbProps } from "./Breadcrumb";
 import { scenarios } from "./Breadcrumb.scenarios";
+
+configure({ title: "src/components/Breadcrumb/Breadcrumb" });
 
 const cases = Object.entries<BreadcrumbProps>(scenarios).map(([name, props]) => ({ name, props }));
 const fontSizes = { small: "12px", medium: "14px", large: "16px" };

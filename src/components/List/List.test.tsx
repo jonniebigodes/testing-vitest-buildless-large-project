@@ -1,8 +1,10 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test } from "vitest";
 import { renderScenario } from "../../test-setup";
 import List, { type ListProps } from "./List";
 import { scenarios } from "./List.scenarios";
+
+configure({ title: "src/components/List/List" });
 
 const cases = Object.entries<ListProps>(scenarios).map(([name, props]) => ({ name, props }));
 const rowPaddings = { compact: "4px", normal: "8px", relaxed: "12px" };

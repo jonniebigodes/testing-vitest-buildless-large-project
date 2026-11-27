@@ -1,9 +1,11 @@
-import { takeSnapshot } from '@chromatic-com/vitest';
+import { configure, takeSnapshot } from '@chromatic-com/vitest';
 import { describe, expect, test, vi } from 'vitest';
 import { userEvent, type Locator } from 'vitest/browser';
 import { renderScenario } from '../../test-setup';
 import { OTPInputExample } from './FormScenario';
 import { otpScenarios } from './OTPInput.scenarios';
+
+configure({ title: 'src/components/Form/OTPInput' });
 
 const cases = Object.entries(otpScenarios).map(([name, scenario]) => ({
   name,

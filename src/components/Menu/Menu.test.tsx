@@ -1,9 +1,11 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { describe, expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { renderScenario } from "../../test-setup";
 import Menu, { type MenuProps } from "./Menu";
 import { scenarios } from "./scenarios";
+
+configure({ title: "src/components/Menu/Menu" });
 
 const cases = Object.entries<MenuProps>(scenarios).map(([name, props]) => ({
   name,

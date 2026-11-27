@@ -1,9 +1,11 @@
 import { describe, expect, test, vi } from "vitest";
 import { useState } from "react";
 import { CalendarDate } from "@internationalized/date";
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { renderScenario } from "../../test-setup";
 import Calendar, { type DateValue } from "./Calendar";
+
+configure({ title: "src/components/Calendar/Calendar" });
 
 function ControlledExample() {
   const [value, setValue] = useState<DateValue[]>([

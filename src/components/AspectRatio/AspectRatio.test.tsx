@@ -1,8 +1,10 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import type { ReactNode } from "react";
 import { describe, expect, test } from "vitest";
 import { renderScenario } from "../../test-setup";
 import AspectRatio from "./AspectRatio";
+
+configure({ title: "src/components/AspectRatio/AspectRatio" });
 
 const fill = { width: "100%", height: "100%" };
 const centered = { ...fill, display: "flex", alignItems: "center", justifyContent: "center" };

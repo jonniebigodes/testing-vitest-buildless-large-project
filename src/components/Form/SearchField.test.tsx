@@ -1,9 +1,11 @@
-import { takeSnapshot } from '@chromatic-com/vitest';
+import { configure, takeSnapshot } from '@chromatic-com/vitest';
 import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { renderScenario } from '../../test-setup';
 import SearchField, { type SearchFieldProps } from './SearchField';
 import { searchCases } from './SearchField.scenarios';
+
+configure({ title: 'src/components/Form/SearchField' });
 
 const cases = Object.entries<SearchFieldProps>(searchCases).map(([name, props]) => ({ name, props }));
 

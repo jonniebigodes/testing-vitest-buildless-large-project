@@ -1,10 +1,12 @@
-import { takeSnapshot } from "@chromatic-com/vitest";
+import { configure, takeSnapshot } from "@chromatic-com/vitest";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import { renderScenario } from "../../test-setup";
 import { theme } from "../../tokens/theme";
 import Header, { type HeaderProps } from "./Header";
 import { headerScenarios } from "./Header.scenarios";
+
+configure({ title: "src/components/Header/Header" });
 
 const cases = Object.entries<HeaderProps>(headerScenarios)
   .map(([name, props]) => ({ name, props }));

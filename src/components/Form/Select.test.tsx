@@ -1,9 +1,11 @@
-import { takeSnapshot } from '@chromatic-com/vitest';
+import { configure, takeSnapshot } from '@chromatic-com/vitest';
 import { describe, expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { renderScenario } from '../../test-setup';
 import { SelectExample } from './FormScenario';
 import { selectScenarios } from './Select.scenarios';
+
+configure({ title: 'src/components/Form/Select' });
 
 const cases = Object.entries(selectScenarios).map(([name, scenario]) => ({
   name,
