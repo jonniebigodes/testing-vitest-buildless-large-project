@@ -62,3 +62,1300 @@ export const LongLabel: Story = { args: scenarios.LongLabel };
 export const LocalizedLabel: Story = { args: scenarios.LocalizedLabel };
 export const LongDescription: Story = { args: scenarios.LongDescription };
 export const FullWidthIndicator: Story = { args: scenarios.FullWidthIndicator };
+
+// Prop permutations
+export const NeutralSmallLabelVisibleWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "small",
+    showLabel: true,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralSmallLabelVisibleStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "small",
+    showLabel: true,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralSmallLabelVisiblePartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "small",
+    showLabel: true,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralSmallLabelVisibleComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "small",
+    showLabel: true,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralSmallLabelHiddenWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "small",
+    showLabel: false,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralSmallLabelHiddenStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "small",
+    showLabel: false,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralSmallLabelHiddenPartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "small",
+    showLabel: false,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralSmallLabelHiddenComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "small",
+    showLabel: false,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralMediumLabelVisibleWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralMediumLabelVisibleStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralMediumLabelVisiblePartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralMediumLabelVisibleComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralMediumLabelHiddenWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralMediumLabelHiddenStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralMediumLabelHiddenPartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralMediumLabelHiddenComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralLargeLabelVisibleWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "large",
+    showLabel: true,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralLargeLabelVisibleStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "large",
+    showLabel: true,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralLargeLabelVisiblePartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "large",
+    showLabel: true,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralLargeLabelVisibleComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "large",
+    showLabel: true,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralLargeLabelHiddenWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "large",
+    showLabel: false,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralLargeLabelHiddenStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "large",
+    showLabel: false,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralLargeLabelHiddenPartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "large",
+    showLabel: false,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const NeutralLargeLabelHiddenComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "neutral",
+    size: "large",
+    showLabel: false,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessSmallLabelVisibleWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "small",
+    showLabel: true,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessSmallLabelVisibleStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "small",
+    showLabel: true,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessSmallLabelVisiblePartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "small",
+    showLabel: true,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessSmallLabelVisibleComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "small",
+    showLabel: true,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessSmallLabelHiddenWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "small",
+    showLabel: false,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessSmallLabelHiddenStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "small",
+    showLabel: false,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessSmallLabelHiddenPartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "small",
+    showLabel: false,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessSmallLabelHiddenComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "small",
+    showLabel: false,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessMediumLabelVisibleWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessMediumLabelVisibleStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessMediumLabelVisiblePartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessMediumLabelVisibleComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessMediumLabelHiddenWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessMediumLabelHiddenStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessMediumLabelHiddenPartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessMediumLabelHiddenComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessLargeLabelVisibleWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "large",
+    showLabel: true,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessLargeLabelVisibleStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "large",
+    showLabel: true,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessLargeLabelVisiblePartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "large",
+    showLabel: true,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessLargeLabelVisibleComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "large",
+    showLabel: true,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessLargeLabelHiddenWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "large",
+    showLabel: false,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessLargeLabelHiddenStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "large",
+    showLabel: false,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessLargeLabelHiddenPartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "large",
+    showLabel: false,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const SuccessLargeLabelHiddenComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "success",
+    size: "large",
+    showLabel: false,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningSmallLabelVisibleWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "small",
+    showLabel: true,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningSmallLabelVisibleStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "small",
+    showLabel: true,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningSmallLabelVisiblePartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "small",
+    showLabel: true,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningSmallLabelVisibleComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "small",
+    showLabel: true,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningSmallLabelHiddenWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "small",
+    showLabel: false,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningSmallLabelHiddenStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "small",
+    showLabel: false,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningSmallLabelHiddenPartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "small",
+    showLabel: false,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningSmallLabelHiddenComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "small",
+    showLabel: false,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningMediumLabelVisibleWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningMediumLabelVisibleStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningMediumLabelVisiblePartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningMediumLabelVisibleComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningMediumLabelHiddenWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningMediumLabelHiddenStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningMediumLabelHiddenPartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningMediumLabelHiddenComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningLargeLabelVisibleWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "large",
+    showLabel: true,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningLargeLabelVisibleStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "large",
+    showLabel: true,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningLargeLabelVisiblePartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "large",
+    showLabel: true,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningLargeLabelVisibleComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "large",
+    showLabel: true,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningLargeLabelHiddenWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "large",
+    showLabel: false,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningLargeLabelHiddenStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "large",
+    showLabel: false,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningLargeLabelHiddenPartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "large",
+    showLabel: false,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const WarningLargeLabelHiddenComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "warning",
+    size: "large",
+    showLabel: false,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerSmallLabelVisibleWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "small",
+    showLabel: true,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerSmallLabelVisibleStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "small",
+    showLabel: true,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerSmallLabelVisiblePartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "small",
+    showLabel: true,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerSmallLabelVisibleComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "small",
+    showLabel: true,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerSmallLabelHiddenWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "small",
+    showLabel: false,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerSmallLabelHiddenStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "small",
+    showLabel: false,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerSmallLabelHiddenPartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "small",
+    showLabel: false,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerSmallLabelHiddenComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "small",
+    showLabel: false,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerMediumLabelVisibleWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerMediumLabelVisibleStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerMediumLabelVisiblePartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerMediumLabelVisibleComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "medium",
+    showLabel: true,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerMediumLabelHiddenWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerMediumLabelHiddenStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerMediumLabelHiddenPartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerMediumLabelHiddenComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "medium",
+    showLabel: false,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerLargeLabelVisibleWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "large",
+    showLabel: true,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerLargeLabelVisibleStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "large",
+    showLabel: true,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerLargeLabelVisiblePartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "large",
+    showLabel: true,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerLargeLabelVisibleComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "large",
+    showLabel: true,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerLargeLabelHiddenWaiting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "large",
+    showLabel: false,
+    max: 12,
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerLargeLabelHiddenStarting: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "large",
+    showLabel: false,
+    max: 12,
+    value: 0,
+    valueText: "No files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerLargeLabelHiddenPartway: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "large",
+    showLabel: false,
+    max: 12,
+    value: 7,
+    valueText: "7 of 12 files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};
+
+export const DangerLargeLabelHiddenComplete: Story = {
+  args: {
+    label: "Import progress",
+    description: "Files are checked as they arrive.",
+    tone: "danger",
+    size: "large",
+    showLabel: false,
+    max: 12,
+    value: 12,
+    valueText: "All files imported",
+  },
+  render: (args) => <Progress {...args} />,
+};

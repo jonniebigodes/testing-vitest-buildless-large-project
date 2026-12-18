@@ -62,3 +62,1768 @@ export const RTLCurrentLink: Story = { args: scenarios.RTLCurrentLink };
 export const RTLNoWrap: Story = { args: scenarios.RTLNoWrap };
 export const ForcedLTR: Story = { args: scenarios.ForcedLTR };
 export const SymbolsAndNumbers: Story = { args: scenarios.SymbolsAndNumbers };
+
+// Prop permutations
+export const SlashSmallWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "slash",
+    size: "small",
+    wrap: true,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashSmallWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "slash",
+    size: "small",
+    wrap: true,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashSmallWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "slash",
+    size: "small",
+    wrap: true,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashSmallNoWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "slash",
+    size: "small",
+    wrap: false,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashSmallNoWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "slash",
+    size: "small",
+    wrap: false,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashSmallNoWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "slash",
+    size: "small",
+    wrap: false,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashMediumWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "slash",
+    size: "medium",
+    wrap: true,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashMediumWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "slash",
+    size: "medium",
+    wrap: true,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashMediumWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "slash",
+    size: "medium",
+    wrap: true,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashMediumNoWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "slash",
+    size: "medium",
+    wrap: false,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashMediumNoWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "slash",
+    size: "medium",
+    wrap: false,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashMediumNoWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "slash",
+    size: "medium",
+    wrap: false,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashLargeWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "slash",
+    size: "large",
+    wrap: true,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashLargeWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "slash",
+    size: "large",
+    wrap: true,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashLargeWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "slash",
+    size: "large",
+    wrap: true,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashLargeNoWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "slash",
+    size: "large",
+    wrap: false,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashLargeNoWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "slash",
+    size: "large",
+    wrap: false,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const SlashLargeNoWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "slash",
+    size: "large",
+    wrap: false,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronSmallWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "chevron",
+    size: "small",
+    wrap: true,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronSmallWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "chevron",
+    size: "small",
+    wrap: true,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronSmallWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "chevron",
+    size: "small",
+    wrap: true,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronSmallNoWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "chevron",
+    size: "small",
+    wrap: false,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronSmallNoWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "chevron",
+    size: "small",
+    wrap: false,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronSmallNoWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "chevron",
+    size: "small",
+    wrap: false,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronMediumWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "chevron",
+    size: "medium",
+    wrap: true,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronMediumWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "chevron",
+    size: "medium",
+    wrap: true,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronMediumWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "chevron",
+    size: "medium",
+    wrap: true,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronMediumNoWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "chevron",
+    size: "medium",
+    wrap: false,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronMediumNoWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "chevron",
+    size: "medium",
+    wrap: false,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronMediumNoWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "chevron",
+    size: "medium",
+    wrap: false,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronLargeWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "chevron",
+    size: "large",
+    wrap: true,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronLargeWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "chevron",
+    size: "large",
+    wrap: true,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronLargeWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "chevron",
+    size: "large",
+    wrap: true,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronLargeNoWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "chevron",
+    size: "large",
+    wrap: false,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronLargeNoWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "chevron",
+    size: "large",
+    wrap: false,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const ChevronLargeNoWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "chevron",
+    size: "large",
+    wrap: false,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotSmallWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "dot",
+    size: "small",
+    wrap: true,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotSmallWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "dot",
+    size: "small",
+    wrap: true,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotSmallWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "dot",
+    size: "small",
+    wrap: true,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotSmallNoWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "dot",
+    size: "small",
+    wrap: false,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotSmallNoWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "dot",
+    size: "small",
+    wrap: false,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotSmallNoWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "dot",
+    size: "small",
+    wrap: false,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotMediumWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "dot",
+    size: "medium",
+    wrap: true,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotMediumWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "dot",
+    size: "medium",
+    wrap: true,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotMediumWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "dot",
+    size: "medium",
+    wrap: true,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotMediumNoWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "dot",
+    size: "medium",
+    wrap: false,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotMediumNoWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "dot",
+    size: "medium",
+    wrap: false,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotMediumNoWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "dot",
+    size: "medium",
+    wrap: false,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotLargeWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "dot",
+    size: "large",
+    wrap: true,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotLargeWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "dot",
+    size: "large",
+    wrap: true,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotLargeWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "dot",
+    size: "large",
+    wrap: true,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotLargeNoWrapLongPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Projects",
+        href: "#projects",
+      },
+      {
+        label: "Reporting",
+        href: "#reporting",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "dot",
+    size: "large",
+    wrap: false,
+    dir: "ltr",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotLargeNoWrapMixedLinkPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "Workspace",
+        href: "#workspace",
+      },
+      {
+        label: "Archived projects",
+      },
+      {
+        label: "Access settings",
+      },
+    ],
+    separator: "dot",
+    size: "large",
+    wrap: false,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};
+
+export const DotLargeNoWrapArabicPath: Story = {
+  args: {
+    label: "Workspace navigation",
+    items: [
+      {
+        label: "مساحة العمل",
+        href: "#workspace",
+      },
+      {
+        label: "المشاريع",
+        href: "#projects",
+      },
+      {
+        label: "إعدادات الوصول",
+      },
+    ],
+    separator: "dot",
+    size: "large",
+    wrap: false,
+    dir: "rtl",
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+    }}>
+      <Breadcrumb {...args} />
+    </div>
+  ),
+};

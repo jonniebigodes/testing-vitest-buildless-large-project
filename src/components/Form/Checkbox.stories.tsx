@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
+import { expect, fn } from "storybook/test";
 import { useState } from "react";
 import Checkbox from "./Checkbox";
 
@@ -324,4 +324,1033 @@ export const InFormContext: Story = {
       </button>
     </form>
   ),
+};
+
+// Prop permutations
+export const LightOptionalEditableUnchecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: false,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).toHaveBeenCalledTimes(1);
+    await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: true });
+  },
+};
+
+export const LightOptionalEditableChecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: false,
+    checked: true,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).toHaveBeenCalledTimes(1);
+    await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: false });
+  },
+};
+
+export const LightOptionalEditableMixed: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: false,
+    indeterminate: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBePartiallyChecked();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).toHaveBeenCalledTimes(1);
+    await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: true });
+  },
+};
+
+export const LightOptionalReadOnlyUnchecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: false,
+    readOnly: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const LightOptionalReadOnlyChecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: false,
+    readOnly: true,
+    checked: true,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const LightOptionalReadOnlyMixed: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: false,
+    readOnly: true,
+    indeterminate: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBePartiallyChecked();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const LightOptionalDisabledUnchecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: false,
+    disabled: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBeDisabled();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const LightOptionalDisabledChecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: false,
+    disabled: true,
+    checked: true,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBeDisabled();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const LightOptionalDisabledMixed: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: false,
+    disabled: true,
+    indeterminate: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBePartiallyChecked();
+    await expect(input).toBeDisabled();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const LightRequiredEditableUnchecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).toHaveBeenCalledTimes(1);
+    await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: true });
+  },
+};
+
+export const LightRequiredEditableChecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: true,
+    checked: true,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).toHaveBeenCalledTimes(1);
+    await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: false });
+  },
+};
+
+export const LightRequiredEditableMixed: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: true,
+    indeterminate: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBePartiallyChecked();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).toHaveBeenCalledTimes(1);
+    await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: true });
+  },
+};
+
+export const LightRequiredReadOnlyUnchecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: true,
+    readOnly: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const LightRequiredReadOnlyChecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: true,
+    readOnly: true,
+    checked: true,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const LightRequiredReadOnlyMixed: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: true,
+    readOnly: true,
+    indeterminate: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBePartiallyChecked();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const LightRequiredDisabledUnchecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: true,
+    disabled: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBeDisabled();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const LightRequiredDisabledChecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: true,
+    disabled: true,
+    checked: true,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBeDisabled();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const LightRequiredDisabledMixed: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: false,
+    required: true,
+    disabled: true,
+    indeterminate: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBePartiallyChecked();
+    await expect(input).toBeDisabled();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const InvertedOptionalEditableUnchecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: false,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).toHaveBeenCalledTimes(1);
+    await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: true });
+  },
+};
+
+export const InvertedOptionalEditableChecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: false,
+    checked: true,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).toHaveBeenCalledTimes(1);
+    await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: false });
+  },
+};
+
+export const InvertedOptionalEditableMixed: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: false,
+    indeterminate: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBePartiallyChecked();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).toHaveBeenCalledTimes(1);
+    await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: true });
+  },
+};
+
+export const InvertedOptionalReadOnlyUnchecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: false,
+    readOnly: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const InvertedOptionalReadOnlyChecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: false,
+    readOnly: true,
+    checked: true,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const InvertedOptionalReadOnlyMixed: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: false,
+    readOnly: true,
+    indeterminate: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBePartiallyChecked();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const InvertedOptionalDisabledUnchecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: false,
+    disabled: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBeDisabled();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const InvertedOptionalDisabledChecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: false,
+    disabled: true,
+    checked: true,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBeDisabled();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const InvertedOptionalDisabledMixed: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: false,
+    disabled: true,
+    indeterminate: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBePartiallyChecked();
+    await expect(input).toBeDisabled();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const InvertedRequiredEditableUnchecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).toHaveBeenCalledTimes(1);
+    await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: true });
+  },
+};
+
+export const InvertedRequiredEditableChecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: true,
+    checked: true,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).toHaveBeenCalledTimes(1);
+    await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: false });
+  },
+};
+
+export const InvertedRequiredEditableMixed: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: true,
+    indeterminate: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBePartiallyChecked();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).toHaveBeenCalledTimes(1);
+    await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: true });
+  },
+};
+
+export const InvertedRequiredReadOnlyUnchecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: true,
+    readOnly: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const InvertedRequiredReadOnlyChecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: true,
+    readOnly: true,
+    checked: true,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const InvertedRequiredReadOnlyMixed: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: true,
+    readOnly: true,
+    indeterminate: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBePartiallyChecked();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const InvertedRequiredDisabledUnchecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: true,
+    disabled: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBeDisabled();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const InvertedRequiredDisabledChecked: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: true,
+    disabled: true,
+    checked: true,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBeDisabled();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
+};
+
+export const InvertedRequiredDisabledMixed: Story = {
+  args: {
+    name: "notifications",
+    value: "digest",
+    children: "Receive the weekly digest",
+    inverted: true,
+    required: true,
+    disabled: true,
+    indeterminate: true,
+    checked: false,
+    onCheckedChange: fn(),
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Checkbox {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const input = canvas.getByRole("checkbox");
+    await expect(input).toBePartiallyChecked();
+    await expect(input).toBeDisabled();
+    await userEvent.click(canvas.getByText(String(args.children)));
+    await expect(args.onCheckedChange).not.toHaveBeenCalled();
+  },
 };

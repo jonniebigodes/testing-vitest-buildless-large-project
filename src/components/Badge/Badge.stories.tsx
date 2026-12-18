@@ -68,3 +68,964 @@ export const FractionalCount: Story = { args: badgeScenarios.FractionalCount };
 export const NegativeCount: Story = { args: badgeScenarios.NegativeCount };
 export const AnnouncedCount: Story = { args: badgeScenarios.AnnouncedCount };
 export const LongStatus: Story = { args: badgeScenarios.LongStatus };
+
+// Prop permutations
+export const NeutralSmallAnnouncedStatus: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "neutral",
+    size: "small",
+    announce: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const NeutralSmallAnnouncedOne: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "neutral",
+    size: "small",
+    announce: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const NeutralSmallAnnouncedZero: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "neutral",
+    size: "small",
+    announce: true,
+    count: 0,
+    showZero: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const NeutralSmallAnnouncedOverflow: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "neutral",
+    size: "small",
+    announce: true,
+    count: 124,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const NeutralSmallAtCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "neutral",
+    size: "small",
+    count: 9,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const NeutralSmallAboveCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "neutral",
+    size: "small",
+    count: 10,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const NeutralMediumAnnouncedStatus: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "neutral",
+    size: "medium",
+    announce: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const NeutralMediumAnnouncedOne: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "neutral",
+    size: "medium",
+    announce: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const NeutralMediumAnnouncedZero: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "neutral",
+    size: "medium",
+    announce: true,
+    count: 0,
+    showZero: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const NeutralMediumAnnouncedOverflow: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "neutral",
+    size: "medium",
+    announce: true,
+    count: 124,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const NeutralMediumAtCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "neutral",
+    size: "medium",
+    count: 9,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const NeutralMediumAboveCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "neutral",
+    size: "medium",
+    count: 10,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const InfoSmallAnnouncedStatus: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "info",
+    size: "small",
+    announce: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const InfoSmallAnnouncedOne: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "info",
+    size: "small",
+    announce: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const InfoSmallAnnouncedZero: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "info",
+    size: "small",
+    announce: true,
+    count: 0,
+    showZero: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const InfoSmallAnnouncedOverflow: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "info",
+    size: "small",
+    announce: true,
+    count: 124,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const InfoSmallAtCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "info",
+    size: "small",
+    count: 9,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const InfoSmallAboveCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "info",
+    size: "small",
+    count: 10,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const InfoMediumAnnouncedStatus: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "info",
+    size: "medium",
+    announce: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const InfoMediumAnnouncedOne: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "info",
+    size: "medium",
+    announce: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const InfoMediumAnnouncedZero: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "info",
+    size: "medium",
+    announce: true,
+    count: 0,
+    showZero: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const InfoMediumAnnouncedOverflow: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "info",
+    size: "medium",
+    announce: true,
+    count: 124,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const InfoMediumAtCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "info",
+    size: "medium",
+    count: 9,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const InfoMediumAboveCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "info",
+    size: "medium",
+    count: 10,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const SuccessSmallAnnouncedStatus: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "success",
+    size: "small",
+    announce: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const SuccessSmallAnnouncedOne: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "success",
+    size: "small",
+    announce: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const SuccessSmallAnnouncedZero: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "success",
+    size: "small",
+    announce: true,
+    count: 0,
+    showZero: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const SuccessSmallAnnouncedOverflow: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "success",
+    size: "small",
+    announce: true,
+    count: 124,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const SuccessSmallAtCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "success",
+    size: "small",
+    count: 9,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const SuccessSmallAboveCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "success",
+    size: "small",
+    count: 10,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const SuccessMediumAnnouncedStatus: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "success",
+    size: "medium",
+    announce: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const SuccessMediumAnnouncedOne: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "success",
+    size: "medium",
+    announce: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const SuccessMediumAnnouncedZero: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "success",
+    size: "medium",
+    announce: true,
+    count: 0,
+    showZero: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const SuccessMediumAnnouncedOverflow: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "success",
+    size: "medium",
+    announce: true,
+    count: 124,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const SuccessMediumAtCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "success",
+    size: "medium",
+    count: 9,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const SuccessMediumAboveCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "success",
+    size: "medium",
+    count: 10,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const WarningSmallAnnouncedStatus: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "warning",
+    size: "small",
+    announce: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const WarningSmallAnnouncedOne: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "warning",
+    size: "small",
+    announce: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const WarningSmallAnnouncedZero: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "warning",
+    size: "small",
+    announce: true,
+    count: 0,
+    showZero: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const WarningSmallAnnouncedOverflow: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "warning",
+    size: "small",
+    announce: true,
+    count: 124,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const WarningSmallAtCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "warning",
+    size: "small",
+    count: 9,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const WarningSmallAboveCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "warning",
+    size: "small",
+    count: 10,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const WarningMediumAnnouncedStatus: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "warning",
+    size: "medium",
+    announce: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const WarningMediumAnnouncedOne: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "warning",
+    size: "medium",
+    announce: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const WarningMediumAnnouncedZero: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "warning",
+    size: "medium",
+    announce: true,
+    count: 0,
+    showZero: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const WarningMediumAnnouncedOverflow: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "warning",
+    size: "medium",
+    announce: true,
+    count: 124,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const WarningMediumAtCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "warning",
+    size: "medium",
+    count: 9,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const WarningMediumAboveCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "warning",
+    size: "medium",
+    count: 10,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const DangerSmallAnnouncedStatus: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "danger",
+    size: "small",
+    announce: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const DangerSmallAnnouncedOne: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "danger",
+    size: "small",
+    announce: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const DangerSmallAnnouncedZero: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "danger",
+    size: "small",
+    announce: true,
+    count: 0,
+    showZero: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const DangerSmallAnnouncedOverflow: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "danger",
+    size: "small",
+    announce: true,
+    count: 124,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const DangerSmallAtCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "danger",
+    size: "small",
+    count: 9,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const DangerSmallAboveCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "danger",
+    size: "small",
+    count: 10,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const DangerMediumAnnouncedStatus: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "danger",
+    size: "medium",
+    announce: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const DangerMediumAnnouncedOne: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "danger",
+    size: "medium",
+    announce: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const DangerMediumAnnouncedZero: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "danger",
+    size: "medium",
+    announce: true,
+    count: 0,
+    showZero: true,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const DangerMediumAnnouncedOverflow: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "danger",
+    size: "medium",
+    announce: true,
+    count: 124,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const DangerMediumAtCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "danger",
+    size: "medium",
+    count: 9,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};
+
+export const DangerMediumAboveCustomLimit: Story = {
+  args: {
+    label: "Unread messages",
+    tone: "danger",
+    size: "medium",
+    count: 10,
+    max: 9,
+  },
+  render: (args) => (
+    <div css={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      {args.count !== undefined && <span>Inbox</span>}
+      <Badge {...args} />
+    </div>
+  ),
+};

@@ -67,3 +67,1204 @@ export const CircleRowStillInverted: Story = { args: skeletonScenarios.CircleRow
 export const CircleRowStillInvertedCustom: Story = { args: skeletonScenarios.CircleRowStillInvertedCustom };
 export const Decorative: Story = { args: skeletonScenarios.Decorative };
 export const FractionalCount: Story = { args: skeletonScenarios.FractionalCount };
+
+// Prop permutations
+export const TextRowLightAnimatedDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "row",
+    inverted: false,
+    animated: true,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextRowLightAnimatedSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "row",
+    inverted: false,
+    animated: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextRowLightAnimatedResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "row",
+    inverted: false,
+    animated: true,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextRowLightStaticDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "row",
+    inverted: false,
+    animated: false,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextRowLightStaticSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "row",
+    inverted: false,
+    animated: false,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextRowLightStaticResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "row",
+    inverted: false,
+    animated: false,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextRowInvertedAnimatedDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "row",
+    inverted: true,
+    animated: true,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextRowInvertedAnimatedSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "row",
+    inverted: true,
+    animated: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextRowInvertedAnimatedResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "row",
+    inverted: true,
+    animated: true,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextRowInvertedStaticDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "row",
+    inverted: true,
+    animated: false,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextRowInvertedStaticSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "row",
+    inverted: true,
+    animated: false,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextRowInvertedStaticResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "row",
+    inverted: true,
+    animated: false,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextColumnLightAnimatedDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "column",
+    inverted: false,
+    animated: true,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextColumnLightAnimatedSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "column",
+    inverted: false,
+    animated: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextColumnLightAnimatedResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "column",
+    inverted: false,
+    animated: true,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextColumnLightStaticDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "column",
+    inverted: false,
+    animated: false,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextColumnLightStaticSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "column",
+    inverted: false,
+    animated: false,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextColumnLightStaticResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "column",
+    inverted: false,
+    animated: false,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextColumnInvertedAnimatedDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "column",
+    inverted: true,
+    animated: true,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextColumnInvertedAnimatedSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "column",
+    inverted: true,
+    animated: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextColumnInvertedAnimatedResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "column",
+    inverted: true,
+    animated: true,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextColumnInvertedStaticDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "column",
+    inverted: true,
+    animated: false,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextColumnInvertedStaticSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "column",
+    inverted: true,
+    animated: false,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const TextColumnInvertedStaticResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "text",
+    direction: "column",
+    inverted: true,
+    animated: false,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleRowLightAnimatedDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "row",
+    inverted: false,
+    animated: true,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleRowLightAnimatedSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "row",
+    inverted: false,
+    animated: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleRowLightAnimatedResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "row",
+    inverted: false,
+    animated: true,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleRowLightStaticDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "row",
+    inverted: false,
+    animated: false,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleRowLightStaticSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "row",
+    inverted: false,
+    animated: false,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleRowLightStaticResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "row",
+    inverted: false,
+    animated: false,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleRowInvertedAnimatedDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "row",
+    inverted: true,
+    animated: true,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleRowInvertedAnimatedSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "row",
+    inverted: true,
+    animated: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleRowInvertedAnimatedResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "row",
+    inverted: true,
+    animated: true,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleRowInvertedStaticDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "row",
+    inverted: true,
+    animated: false,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleRowInvertedStaticSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "row",
+    inverted: true,
+    animated: false,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleRowInvertedStaticResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "row",
+    inverted: true,
+    animated: false,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleColumnLightAnimatedDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "column",
+    inverted: false,
+    animated: true,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleColumnLightAnimatedSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "column",
+    inverted: false,
+    animated: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleColumnLightAnimatedResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "column",
+    inverted: false,
+    animated: true,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleColumnLightStaticDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "column",
+    inverted: false,
+    animated: false,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleColumnLightStaticSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "column",
+    inverted: false,
+    animated: false,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleColumnLightStaticResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "column",
+    inverted: false,
+    animated: false,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleColumnInvertedAnimatedDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "column",
+    inverted: true,
+    animated: true,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleColumnInvertedAnimatedSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "column",
+    inverted: true,
+    animated: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleColumnInvertedAnimatedResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "column",
+    inverted: true,
+    animated: true,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleColumnInvertedStaticDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "column",
+    inverted: true,
+    animated: false,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleColumnInvertedStaticSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "column",
+    inverted: true,
+    animated: false,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const RectangleColumnInvertedStaticResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "rectangle",
+    direction: "column",
+    inverted: true,
+    animated: false,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleRowLightAnimatedDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "row",
+    inverted: false,
+    animated: true,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleRowLightAnimatedSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "row",
+    inverted: false,
+    animated: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleRowLightAnimatedResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "row",
+    inverted: false,
+    animated: true,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleRowLightStaticDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "row",
+    inverted: false,
+    animated: false,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleRowLightStaticSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "row",
+    inverted: false,
+    animated: false,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleRowLightStaticResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "row",
+    inverted: false,
+    animated: false,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleRowInvertedAnimatedDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "row",
+    inverted: true,
+    animated: true,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleRowInvertedAnimatedSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "row",
+    inverted: true,
+    animated: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleRowInvertedAnimatedResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "row",
+    inverted: true,
+    animated: true,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleRowInvertedStaticDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "row",
+    inverted: true,
+    animated: false,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleRowInvertedStaticSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "row",
+    inverted: true,
+    animated: false,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleRowInvertedStaticResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "row",
+    inverted: true,
+    animated: false,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleColumnLightAnimatedDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "column",
+    inverted: false,
+    animated: true,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleColumnLightAnimatedSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "column",
+    inverted: false,
+    animated: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleColumnLightAnimatedResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "column",
+    inverted: false,
+    animated: true,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleColumnLightStaticDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "column",
+    inverted: false,
+    animated: false,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleColumnLightStaticSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "column",
+    inverted: false,
+    animated: false,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleColumnLightStaticResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "column",
+    inverted: false,
+    animated: false,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleColumnInvertedAnimatedDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "column",
+    inverted: true,
+    animated: true,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleColumnInvertedAnimatedSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "column",
+    inverted: true,
+    animated: true,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleColumnInvertedAnimatedResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "column",
+    inverted: true,
+    animated: true,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleColumnInvertedStaticDecorative: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "column",
+    inverted: true,
+    animated: false,
+    decorative: true,
+    count: 2,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleColumnInvertedStaticSingle: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "column",
+    inverted: true,
+    animated: false,
+    count: 1,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};
+
+export const CircleColumnInvertedStaticResponsive: Story = {
+  args: {
+    label: "Loading the workspace",
+    shape: "circle",
+    direction: "column",
+    inverted: true,
+    animated: false,
+    width: "28%",
+    count: 3,
+  },
+  render: (args) => (
+    <div css={{ boxSizing: "border-box", width: "min(24rem, 85vw)", padding: 16, background: args.inverted ? "#1f2937" : "transparent" }}>
+      <Skeleton {...args} />
+    </div>
+  ),
+};

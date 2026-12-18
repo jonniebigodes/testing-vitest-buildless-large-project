@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
+import { expect, fn } from "storybook/test";
 import Button from "./Button";
 
 const meta = {
@@ -123,5 +123,582 @@ export const WithClickHandler: Story = {
     backgroundColor: "#8b5cf6",
     size: "medium",
     onClick: fn(() => alert("Button clicked!")),
+  },
+};
+
+// Prop permutations
+export const SmallNavyShortLabel: Story = {
+  args: {
+    label: "Save",
+    size: "small",
+    backgroundColor: "#163455",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const SmallNavyLongLabel: Story = {
+  args: {
+    label: "Save and notify everyone on this project",
+    size: "small",
+    backgroundColor: "#163455",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const SmallNavyArabicLabel: Story = {
+  args: {
+    label: "حفظ التغييرات",
+    size: "small",
+    backgroundColor: "#163455",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const SmallBurgundyShortLabel: Story = {
+  args: {
+    label: "Save",
+    size: "small",
+    backgroundColor: "#8a2942",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const SmallBurgundyLongLabel: Story = {
+  args: {
+    label: "Save and notify everyone on this project",
+    size: "small",
+    backgroundColor: "#8a2942",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const SmallBurgundyArabicLabel: Story = {
+  args: {
+    label: "حفظ التغييرات",
+    size: "small",
+    backgroundColor: "#8a2942",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const SmallForestShortLabel: Story = {
+  args: {
+    label: "Save",
+    size: "small",
+    backgroundColor: "#196447",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const SmallForestLongLabel: Story = {
+  args: {
+    label: "Save and notify everyone on this project",
+    size: "small",
+    backgroundColor: "#196447",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const SmallForestArabicLabel: Story = {
+  args: {
+    label: "حفظ التغييرات",
+    size: "small",
+    backgroundColor: "#196447",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const SmallVioletShortLabel: Story = {
+  args: {
+    label: "Save",
+    size: "small",
+    backgroundColor: "#653bb3",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const SmallVioletLongLabel: Story = {
+  args: {
+    label: "Save and notify everyone on this project",
+    size: "small",
+    backgroundColor: "#653bb3",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const SmallVioletArabicLabel: Story = {
+  args: {
+    label: "حفظ التغييرات",
+    size: "small",
+    backgroundColor: "#653bb3",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const MediumNavyShortLabel: Story = {
+  args: {
+    label: "Save",
+    size: "medium",
+    backgroundColor: "#163455",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const MediumNavyLongLabel: Story = {
+  args: {
+    label: "Save and notify everyone on this project",
+    size: "medium",
+    backgroundColor: "#163455",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const MediumNavyArabicLabel: Story = {
+  args: {
+    label: "حفظ التغييرات",
+    size: "medium",
+    backgroundColor: "#163455",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const MediumBurgundyShortLabel: Story = {
+  args: {
+    label: "Save",
+    size: "medium",
+    backgroundColor: "#8a2942",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const MediumBurgundyLongLabel: Story = {
+  args: {
+    label: "Save and notify everyone on this project",
+    size: "medium",
+    backgroundColor: "#8a2942",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const MediumBurgundyArabicLabel: Story = {
+  args: {
+    label: "حفظ التغييرات",
+    size: "medium",
+    backgroundColor: "#8a2942",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const MediumForestShortLabel: Story = {
+  args: {
+    label: "Save",
+    size: "medium",
+    backgroundColor: "#196447",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const MediumForestLongLabel: Story = {
+  args: {
+    label: "Save and notify everyone on this project",
+    size: "medium",
+    backgroundColor: "#196447",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const MediumForestArabicLabel: Story = {
+  args: {
+    label: "حفظ التغييرات",
+    size: "medium",
+    backgroundColor: "#196447",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const MediumVioletShortLabel: Story = {
+  args: {
+    label: "Save",
+    size: "medium",
+    backgroundColor: "#653bb3",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const MediumVioletLongLabel: Story = {
+  args: {
+    label: "Save and notify everyone on this project",
+    size: "medium",
+    backgroundColor: "#653bb3",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const MediumVioletArabicLabel: Story = {
+  args: {
+    label: "حفظ التغييرات",
+    size: "medium",
+    backgroundColor: "#653bb3",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const LargeNavyShortLabel: Story = {
+  args: {
+    label: "Save",
+    size: "large",
+    backgroundColor: "#163455",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const LargeNavyLongLabel: Story = {
+  args: {
+    label: "Save and notify everyone on this project",
+    size: "large",
+    backgroundColor: "#163455",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const LargeNavyArabicLabel: Story = {
+  args: {
+    label: "حفظ التغييرات",
+    size: "large",
+    backgroundColor: "#163455",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const LargeBurgundyShortLabel: Story = {
+  args: {
+    label: "Save",
+    size: "large",
+    backgroundColor: "#8a2942",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const LargeBurgundyLongLabel: Story = {
+  args: {
+    label: "Save and notify everyone on this project",
+    size: "large",
+    backgroundColor: "#8a2942",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const LargeBurgundyArabicLabel: Story = {
+  args: {
+    label: "حفظ التغييرات",
+    size: "large",
+    backgroundColor: "#8a2942",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const LargeForestShortLabel: Story = {
+  args: {
+    label: "Save",
+    size: "large",
+    backgroundColor: "#196447",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const LargeForestLongLabel: Story = {
+  args: {
+    label: "Save and notify everyone on this project",
+    size: "large",
+    backgroundColor: "#196447",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const LargeForestArabicLabel: Story = {
+  args: {
+    label: "حفظ التغييرات",
+    size: "large",
+    backgroundColor: "#196447",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const LargeVioletShortLabel: Story = {
+  args: {
+    label: "Save",
+    size: "large",
+    backgroundColor: "#653bb3",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const LargeVioletLongLabel: Story = {
+  args: {
+    label: "Save and notify everyone on this project",
+    size: "large",
+    backgroundColor: "#653bb3",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const LargeVioletArabicLabel: Story = {
+  args: {
+    label: "حفظ التغييرات",
+    size: "large",
+    backgroundColor: "#653bb3",
+    onClick: fn(),
+  },
+  render: (args) => <Button {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole("button", { name: args.label });
+    await userEvent.click(button);
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
   },
 };

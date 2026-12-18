@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
+import { expect, fn } from "storybook/test";
 import Tabs from "./Tabs";
 import { scenarios } from "./scenarios";
 
@@ -72,3 +72,1284 @@ export const CurrentNoChange: Story = { args: scenarios.CurrentNoChange };
 export const LongLabels: Story = { args: scenarios.LongLabels };
 export const LongVerticalLabels: Story = { args: scenarios.LongVerticalLabels };
 export const Localized: Story = { args: scenarios.Localized };
+
+// Prop permutations
+export const HorizontalAutomaticLineStart: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "automatic",
+    variant: "line",
+    defaultValue: "summary",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const HorizontalAutomaticLineEnd: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "automatic",
+    variant: "line",
+    defaultValue: "delivery",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Summary" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Summary" })).toBeVisible();
+  },
+};
+
+export const HorizontalAutomaticLineDisabledDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "automatic",
+    variant: "line",
+    defaultValue: "schedule",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const HorizontalAutomaticLineUnknownDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "automatic",
+    variant: "line",
+    defaultValue: "archive",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const HorizontalAutomaticPillStart: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "automatic",
+    variant: "pill",
+    defaultValue: "summary",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const HorizontalAutomaticPillEnd: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "automatic",
+    variant: "pill",
+    defaultValue: "delivery",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Summary" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Summary" })).toBeVisible();
+  },
+};
+
+export const HorizontalAutomaticPillDisabledDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "automatic",
+    variant: "pill",
+    defaultValue: "schedule",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const HorizontalAutomaticPillUnknownDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "automatic",
+    variant: "pill",
+    defaultValue: "archive",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const HorizontalManualLineStart: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "manual",
+    variant: "line",
+    defaultValue: "summary",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const HorizontalManualLineEnd: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "manual",
+    variant: "line",
+    defaultValue: "delivery",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Summary" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Summary" })).toBeVisible();
+  },
+};
+
+export const HorizontalManualLineDisabledDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "manual",
+    variant: "line",
+    defaultValue: "schedule",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const HorizontalManualLineUnknownDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "manual",
+    variant: "line",
+    defaultValue: "archive",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const HorizontalManualPillStart: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "manual",
+    variant: "pill",
+    defaultValue: "summary",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const HorizontalManualPillEnd: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "manual",
+    variant: "pill",
+    defaultValue: "delivery",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Summary" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Summary" })).toBeVisible();
+  },
+};
+
+export const HorizontalManualPillDisabledDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "manual",
+    variant: "pill",
+    defaultValue: "schedule",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const HorizontalManualPillUnknownDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "horizontal",
+    activationMode: "manual",
+    variant: "pill",
+    defaultValue: "archive",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const VerticalAutomaticLineStart: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "automatic",
+    variant: "line",
+    defaultValue: "summary",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const VerticalAutomaticLineEnd: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "automatic",
+    variant: "line",
+    defaultValue: "delivery",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Summary" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Summary" })).toBeVisible();
+  },
+};
+
+export const VerticalAutomaticLineDisabledDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "automatic",
+    variant: "line",
+    defaultValue: "schedule",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const VerticalAutomaticLineUnknownDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "automatic",
+    variant: "line",
+    defaultValue: "archive",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const VerticalAutomaticPillStart: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "automatic",
+    variant: "pill",
+    defaultValue: "summary",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const VerticalAutomaticPillEnd: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "automatic",
+    variant: "pill",
+    defaultValue: "delivery",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Summary" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Summary" })).toBeVisible();
+  },
+};
+
+export const VerticalAutomaticPillDisabledDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "automatic",
+    variant: "pill",
+    defaultValue: "schedule",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const VerticalAutomaticPillUnknownDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "automatic",
+    variant: "pill",
+    defaultValue: "archive",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const VerticalManualLineStart: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "manual",
+    variant: "line",
+    defaultValue: "summary",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const VerticalManualLineEnd: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "manual",
+    variant: "line",
+    defaultValue: "delivery",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Summary" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Summary" })).toBeVisible();
+  },
+};
+
+export const VerticalManualLineDisabledDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "manual",
+    variant: "line",
+    defaultValue: "schedule",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const VerticalManualLineUnknownDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "manual",
+    variant: "line",
+    defaultValue: "archive",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const VerticalManualPillStart: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "manual",
+    variant: "pill",
+    defaultValue: "summary",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const VerticalManualPillEnd: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "manual",
+    variant: "pill",
+    defaultValue: "delivery",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Summary" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Summary" })).toBeVisible();
+  },
+};
+
+export const VerticalManualPillDisabledDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "manual",
+    variant: "pill",
+    defaultValue: "schedule",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};
+
+export const VerticalManualPillUnknownDefault: Story = {
+  args: {
+    label: "Report setup",
+    tabs: [
+      {
+        id: "summary",
+        label: "Summary",
+        panel: "Report overview",
+      },
+      {
+        id: "schedule",
+        label: "Schedule",
+        panel: "Set a publishing schedule",
+        disabled: true,
+      },
+      {
+        id: "delivery",
+        label: "Delivery",
+        panel: "Manage recipients",
+      },
+    ],
+    orientation: "vertical",
+    activationMode: "manual",
+    variant: "pill",
+    defaultValue: "archive",
+  },
+  render: (args) => <Tabs {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    const selected = canvas.getByRole("tab", { selected: true });
+    const next = canvas.getByRole("tab", { name: "Delivery" });
+    await expect(canvas.getByRole("tab", { name: "Schedule" })).toBeDisabled();
+    await userEvent.click(selected);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(next).toHaveFocus();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(next).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("tabpanel", { name: "Delivery" })).toBeVisible();
+  },
+};

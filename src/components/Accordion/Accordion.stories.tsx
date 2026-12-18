@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 import Accordion from "./Accordion";
 
 const meta = {
@@ -153,4 +154,201 @@ export const ManyItems: Story = {
       ]}
     />
   ),
+};
+
+// Prop permutations
+export const LightSingleSection: Story = {
+  args: {
+    items: [
+      {
+        title: "Shipping details",
+        content: "Orders ship on weekdays.",
+      },
+    ],
+    inverted: false,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Accordion {...args} />
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getAllByRole("button")[0];
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await userEvent.keyboard("{Enter}");
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  },
+};
+
+export const LightMultipleSections: Story = {
+  args: {
+    items: [
+      {
+        title: "Shipping details",
+        content: "Orders ship on weekdays.",
+      },
+      {
+        title: "Returns",
+        content: "Start a return from your order history.",
+      },
+    ],
+    inverted: false,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Accordion {...args} />
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getAllByRole("button")[1];
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  },
+};
+
+export const LightLongHeading: Story = {
+  args: {
+    items: [
+      {
+        title: "How do I update a shipping address after an order has been placed?",
+        content: "Open your order and contact the support team.",
+      },
+      {
+        title: "Order status",
+        content: "Check the latest tracking update.",
+      },
+    ],
+    inverted: false,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Accordion {...args} />
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getAllByRole("button")[1];
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  },
+};
+
+export const InvertedSingleSection: Story = {
+  args: {
+    items: [
+      {
+        title: "Shipping details",
+        content: "Orders ship on weekdays.",
+      },
+    ],
+    inverted: true,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Accordion {...args} />
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getAllByRole("button")[0];
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await userEvent.keyboard("{Enter}");
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  },
+};
+
+export const InvertedMultipleSections: Story = {
+  args: {
+    items: [
+      {
+        title: "Shipping details",
+        content: "Orders ship on weekdays.",
+      },
+      {
+        title: "Returns",
+        content: "Start a return from your order history.",
+      },
+    ],
+    inverted: true,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Accordion {...args} />
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getAllByRole("button")[1];
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  },
+};
+
+export const InvertedLongHeading: Story = {
+  args: {
+    items: [
+      {
+        title: "How do I update a shipping address after an order has been placed?",
+        content: "Open your order and contact the support team.",
+      },
+      {
+        title: "Order status",
+        content: "Check the latest tracking update.",
+      },
+    ],
+    inverted: true,
+  },
+  render: (args) => (
+    <div css={{
+      boxSizing: "border-box",
+      width: "min(28rem, calc(100vw - 3rem))",
+      padding: 16,
+      background: args.inverted ? "#1e293b" : undefined,
+    }}>
+      <Accordion {...args} />
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getAllByRole("button")[1];
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  },
 };
